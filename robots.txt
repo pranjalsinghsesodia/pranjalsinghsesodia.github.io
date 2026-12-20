@@ -2,6 +2,10 @@
 User-agent: *
 Disallow: /
 
+# The one exception: LinkedIn fetches a page only to draw its link preview.
+User-agent: LinkedInBot
+Allow: /
+
 # AI crawlers and training or answer bots, named so that bots which only obey their own entry also stop.
 User-agent: GPTBot
 User-agent: ChatGPT-User
