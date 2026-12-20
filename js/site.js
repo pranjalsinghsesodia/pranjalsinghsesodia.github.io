@@ -192,6 +192,7 @@
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
         panels[k].hidden = !on;
+        if (!on) panels[k].querySelectorAll('video').forEach((v) => v.pause());
       });
       underline();
       if (focus) tabs[i].focus();

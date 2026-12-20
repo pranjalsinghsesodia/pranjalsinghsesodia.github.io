@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap">
-<link rel="stylesheet" href="../css/site.css?v=20261220h">
-<link rel="stylesheet" href="../css/refresh.css?v=20261220h">
+<link rel="stylesheet" href="../css/site.css?v=20261220i">
+<link rel="stylesheet" href="../css/refresh.css?v=20261220i">
 <script>(function (d) {
   // 'js' lets entrance animations take over; the loading screen shows once per visit
   d.classList.add('js');
@@ -50,7 +50,8 @@
         <dl class="now intro">
           <dt>With</dt><dd>Dr. Dinesh Kalyanasundaram (supervisor)</dd>
           <dt>Tools</dt><dd>SolidWorks, FDM printing</dd>
-          <dt>Status</dt><dd>Page under development</dd>
+          <dt>My part</dt><dd>Finding the cause, resizing the links, clearances, printed prototype</dd>
+          <dt>Status</dt><dd>The printed prototype reaches full flexion.</dd>
         </dl>
       </div>
       <div class="roll-cap">
@@ -61,15 +62,45 @@
   </header>
   <div id="text"></div>
   <section class="sec lead">
-    <div class="body prose">
-      <div class="wip-note">
-        <p class="small wip">Page under development</p>
-        <p>I’m writing up the build log for this project, with its figures and data. Until it’s ready, my <a href="../cv.html" target="_blank" rel="noopener">resume</a> has a summary, and I’m happy to talk it through by email.</p>
-      </div>
+    <div class="body">
       <div class="jrow">
         <figure style="--ar:0.5625"><img class="zoom" data-zoom data-group="fig" data-title="The printed knee in front of the same knee in SolidWorks." src="../media/work/knee/knee-print-vs-cad.webp" width="900" height="1600" alt="A hand holding the printed knee in front of a laptop showing the same knee in SolidWorks" loading="eager" decoding="async"><figcaption>The printed knee in front of the same knee in SolidWorks.</figcaption></figure>
         <figure style="--ar:2.2378"><img class="zoom" data-zoom data-group="fig" data-title="A metal knee, the four-bar linkage in SolidWorks and a printed version, side by side." src="../media/work/knee/knee-three-versions.webp" width="1600" height="715" alt="Two hands holding a metal prosthetic knee and a black printed knee in front of a laptop showing the linkage in SolidWorks" loading="lazy" decoding="async"><figcaption>A metal knee, the four-bar linkage in SolidWorks and a printed version, side by side.</figcaption></figure>
       </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="mark" aria-hidden="true">Why</div>
+    <div class="body prose">
+      <h2>Why a polycentric knee</h2>
+      <p>A polycentric knee joins thigh and shin with two links instead of a single pin, so the four parts form a four-bar linkage. Its centre of rotation moves as the knee bends. That keeps it stable when the leg is nearly straight and lets it swing naturally.</p>
+      <div class="jrow">
+        <figure style="--ar:1.7778"><img class="zoom" data-zoom data-group="fig" data-title="The knee unit in SolidWorks." src="../media/work/knee/knee-cad-front.webp" width="1600" height="900" alt="The knee unit rendered in SolidWorks, from the front" loading="lazy" decoding="async"><figcaption>The knee unit in SolidWorks.</figcaption></figure>
+        <figure style="--ar:1.1036"><img class="zoom" data-zoom data-group="fig" data-title="The four-bar linkage from the side." src="../media/work/knee/knee-cad-side.webp" width="767" height="695" alt="The knee’s four-bar linkage from the side" loading="lazy" decoding="async"><figcaption>The four-bar linkage from the side.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="mark" aria-hidden="true">Problem</div>
+    <div class="body prose">
+      <h2>Why it jammed</h2>
+      <p>The knee came to me as an existing design, and it stopped part-way through its range. Whether a link in a four-bar can turn all the way round depends only on the link lengths. With the shortest link s, the longest l and the other two p and q, the Grashof condition is</p>
+      <p class="eq">s + l ≤ p + q</p>
+      <p>When it holds, at least one link can rotate fully relative to the others. When it fails, every link only rocks between two limit positions. <mark>The linkage I was given failed this test</mark>, and those limits stopped it short of the range a knee needs.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="mark" aria-hidden="true">Redesign</div>
+    <div class="body prose">
+      <h2>New links and a print</h2>
+      <p>I resized the links to meet the condition, adjusted the clearances, and printed the parts to check the motion by hand. The printed prototype <b class="key">reached full flexion</b>.</p>
+      <div class="jrow">
+        <figure style="--ar:0.5625"><img class="zoom" data-zoom data-group="fig" data-title="The printed knee, straight." src="../media/work/knee/knee-printed-1.webp" width="900" height="1600" alt="The printed knee held upright in a hand" loading="lazy" decoding="async"><figcaption>The printed knee, straight.</figcaption></figure>
+        <figure style="--ar:0.5625"><img class="zoom" data-zoom data-group="fig" data-title="The same print, bent." src="../media/work/knee/knee-printed-2.webp" width="900" height="1600" alt="The printed linkage held flexed" loading="lazy" decoding="async"><figcaption>The same print, bent.</figcaption></figure>
+        <figure style="--ar:0.8597"><img class="zoom" data-zoom data-group="fig" data-title="In the full prosthetic leg." src="../media/work/knee/knee-leg-assembly.webp" width="711" height="827" alt="The knee inside a full prosthetic leg assembly, in red and grey" loading="lazy" decoding="async"><figcaption>In the full prosthetic leg.</figcaption></figure>
+      </div>
+      <figure class="fig"><img class="zoom" data-zoom data-group="fig" data-title="Working on the assembly." src="../media/work/knee/knee-solidworks.webp" width="1600" height="900" alt="A laptop screen with the knee assembly open in SolidWorks" loading="lazy" decoding="async"><figcaption>Working on the assembly.</figcaption></figure>
+      <p>I now check a linkage’s proportions before anything else about it.</p>
     </div>
   </section>
   <nav class="sec" aria-label="More work">
@@ -104,7 +135,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="../js/roll.js?v=20261220h" defer></script>
-<script src="../js/site.js?v=20261220h" defer></script>
+<script src="../js/roll.js?v=20261220i" defer></script>
+<script src="../js/site.js?v=20261220i" defer></script>
 </body>
 </html>

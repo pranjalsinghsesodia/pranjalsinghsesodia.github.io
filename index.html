@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap">
-<link rel="stylesheet" href="css/site.css?v=20261220h">
-<link rel="stylesheet" href="css/refresh.css?v=20261220h">
+<link rel="stylesheet" href="css/site.css?v=20261220i">
+<link rel="stylesheet" href="css/refresh.css?v=20261220i">
 <script>(function (d) {
   // 'js' lets entrance animations take over; the loading screen shows once per visit
   d.classList.add('js');
@@ -79,6 +79,7 @@
         <button type="button" role="tab" id="tab-fluids" aria-controls="p-fluids" aria-selected="false">Fluids <span class="n">1 project</span></button>
         <button type="button" role="tab" id="tab-publications" aria-controls="p-publications" aria-selected="false">Publications <span class="n">1 paper</span></button>
         <button type="button" role="tab" id="tab-team" aria-controls="p-team" aria-selected="false">Team and school <span class="n">3 entries</span></button>
+        <button type="button" role="tab" id="tab-lab" aria-controls="p-lab" aria-selected="false">Lab <span class="n">3 entries</span></button>
       </div>
       <div class="panel" id="p-robotics" role="tabpanel" aria-labelledby="tab-robotics">
         <h3 class="panel-h">Robotics</h3>
@@ -108,7 +109,7 @@
           </a></li>
           <li><a class="card" href="work/prosthetic-knee.html">
             <span class="card-img"><img src="media/work/knee/knee-print-vs-cad.webp" width="900" height="1600" alt="" style="object-position:50% 45%" loading="lazy" decoding="async"></span>
-            <span class="meta small"><span>mPragati, IIT Delhi</span><span>2026</span><span class="wip">Page in progress</span></span>
+            <span class="meta small"><span>mPragati, IIT Delhi</span><span>2026</span></span>
             <h3>Polycentric Prosthetic Knee</h3>
             <p>A four-bar knee that jammed, traced to its link proportions and resized until a printed prototype reached full flexion.</p>
           </a></li>
@@ -125,7 +126,7 @@
         <ul class="cards">
           <li><a class="card" href="work/wind-tunnel.html">
             <span class="card-img"><img src="media/work/tunnel/tunnel-card.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async"></span>
-            <span class="meta small"><span>NSUT, New Delhi</span><span>Since 2026</span><span class="wip">Page in progress</span></span>
+            <span class="meta small"><span>NSUT, New Delhi</span><span>Since 2026</span></span>
             <h3>Tabletop Subsonic Wind Tunnel</h3>
             <p>A 150 mm test section and a 6:1 Bell-Mehta contraction, sized by hand, refined in Fluent and lightened with FEA.</p>
           </a></li>
@@ -181,6 +182,29 @@
               <div class="tiles" aria-label="Key points"><div><b>60</b><span>students taught, 3D-printing workshop</span></div><div><b>8</b><span>students mentored to a prototype in three weeks</span></div><div><b>250+</b><span>participants at each of three fests</span></div></div>
             </div>
             <div class="case-photos"><figure><img class="zoom" data-zoom data-group="teach" data-title="3D-printing workshop at NSUT IIF." src="media/work/team/workshop.webp" width="1600" height="1066" alt="Pranjal demonstrating a 3D printer with participants gathered around" loading="lazy" decoding="async"></figure><figure><img class="zoom" data-zoom data-group="teach" data-title="Team I mentored during Change.Makers 2.0." src="media/work/team/changemakers-students.webp" width="1280" height="875" alt="Pranjal with four students holding up a VoltGo poster and a laptop showing the project" loading="lazy" decoding="async"></figure><figure><img class="zoom" data-zoom data-group="teach" data-title="Mentorship certificate, Change.Makers 2.0, IIT Delhi." src="media/work/team/changemakers-certificate.webp" width="1280" height="911" alt="Certificate of Mentorship presented to Pranjal Singh Sesodia for the Changemakers Summer Bootcamp at IIT Delhi, 9 to 27 June 2025" loading="lazy" decoding="async"></figure></div>
+          </li>
+        </ul>
+      </div>
+      <div class="panel" id="p-lab" role="tabpanel" aria-labelledby="tab-lab">
+        <h3 class="panel-h">Lab</h3>
+        <ul class="bench">
+          <li class="wide">
+            <div class="bench-m">
+              <video src="media/video/lab-engine.mp4" poster="media/work/lab/engine.webp" width="478" height="850" controls playsinline preload="none" aria-label="A palm-sized printed engine model: turning the crank by thumb moves the piston"></video>
+              <video src="media/video/lab-engine-cad.mp4" poster="media/work/lab/engine-cad.webp" width="478" height="850" controls playsinline preload="none" aria-label="The engine model moving in SolidWorks, then its printed parts on the printer bed"></video>
+            </div>
+            <h3>Pocket engine</h3>
+            <p>A palm-sized single-cylinder engine. Turn the crank with a thumb and the piston slides. I modelled it in SolidWorks and printed it for fun.</p>
+          </li>
+          <li>
+            <div class="bench-m"><img class="zoom" data-zoom data-group="lab" data-title="Peristaltic pump: the three-arm rotor inside its housing, in SolidWorks." src="media/work/lab/pump-assembly.webp" width="795" height="793" alt="Wireframe of a round pump housing with a three-arm roller rotor highlighted inside" loading="lazy" decoding="async"></div>
+            <h3>Peristaltic pump</h3>
+            <p>Three rollers on a rotor squeeze a tube to push fluid along, so the fluid never touches the mechanism. A CAD study in SolidWorks.</p>
+          </li>
+          <li>
+            <div class="bench-m"><img class="zoom" data-zoom data-group="lab" data-title="At the resin printer." src="media/work/lab/resin-printer.webp" width="716" height="1274" alt="Pranjal, seen from behind and wearing gloves, at an open resin printer with parts hanging from its build platform" loading="lazy" decoding="async"></div>
+            <h3>Resin printing</h3>
+            <p>At the resin printer, with parts still on the build platform. My <a href="work/cycloidal-reducer.html">gearbox</a> was printed in resin too.</p>
           </li>
         </ul>
       </div>
@@ -327,7 +351,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="js/roll.js?v=20261220h" defer></script>
-<script src="js/site.js?v=20261220h" defer></script>
+<script src="js/roll.js?v=20261220i" defer></script>
+<script src="js/site.js?v=20261220i" defer></script>
 </body>
 </html>

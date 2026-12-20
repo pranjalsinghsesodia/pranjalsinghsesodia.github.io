@@ -412,3 +412,14 @@ body.work-page .oct.fine { display: none; }
   #about::before, #photographs::before, .foot::before { display: none; }
   .foot { color: #000; }
 }
+
+/* the Lab tab: small builds, shown as they are, with no page of their own */
+.bench { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.6rem 1.2rem; max-width: 76rem; }
+.bench .wide { grid-column: span 2; }
+.bench-m { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.2rem; }
+.bench-m > * { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; background: var(--rule-2); box-shadow: 0 0 0 1px var(--rule); }
+.bench h3 { margin: 1rem 0 .35rem; font-size: 1.3rem; font-weight: 400; line-height: 1.25; }
+.bench p { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink-2); background: var(--paper); box-shadow: 0 0 0 6px var(--paper); }
+@media (max-width: 1023px) { .bench { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .bench { gap: 2.2rem .7rem; } .bench-m { gap: .7rem; } .bench li:not(.wide) { grid-column: span 2; } .bench li:not(.wide) .bench-m > * { aspect-ratio: 4 / 3; } }
+@media (max-width: 767px) { .fig.tall video { width: 100%; height: auto; } }
