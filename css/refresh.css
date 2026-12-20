@@ -2,7 +2,7 @@
    Same piano roll, keys and felt; stronger type, and sections that change ground as the page goes down:
    roll paper for the opening and the work, ivory for About, a warmer sand for the photographs,
    and matte black (ebony) only once, for the closing section.
-   Buttons are keys: the work tabs hang from a strip of felt, and the chosen one is the ebony key.
+   Tabs and buttons are type, not boxes: words on the paper, with one line of felt under whichever is chosen.
    Everything here overrides site.css, so it can be read (or removed) on its own. */
 
 :root {
@@ -46,36 +46,43 @@
 .name { font-size: clamp(46px, 6.6vw, 124px); font-weight: 280; letter-spacing: -.034em; line-height: .96; }
 .name span:last-child { font-style: italic; font-weight: 300; }
 .sec h2 { font-size: clamp(34px, 3.7vw, 58px); font-weight: 300; letter-spacing: -.02em; line-height: 1.04; margin-bottom: 1.6rem; }
-/* a strip of felt over each heading */
-.sec h2::before { content: ""; display: block; width: 2.4rem; height: 3px; background: var(--ink); margin-bottom: 1.15rem; }
+/* a short stroke under part of the first letter of each heading */
+.sec h2, main.cv h1, main.nf h1 { position: relative; padding-bottom: .26em; }
+.sec h2::after, main.cv h1::after, main.nf h1::after { content: ""; position: absolute; left: .05em; bottom: 0; width: .42em; height: 2px; background: currentColor; }
 .sec-note { margin: -.6rem 0 2.2rem; font-size: 1.12rem; font-style: italic; color: var(--ink-2); max-width: 36rem; }
 .lede p { font-size: clamp(1.14rem, 1.5vw, 1.34rem); line-height: 1.5; }
 
 /* ---------- buttons, tags and chips ---------- */
 
-/* The work tabs are ivory keys hanging from a strip of felt. Pointing at one eases it down; the chosen one stays down, in felt red. */
-.tabs { gap: 4px; align-items: flex-start; border-top: 3px solid var(--felt); margin-bottom: 2.6rem; }
-.tabs button {
-  position: relative;
-  padding: .95rem 1.05rem .8rem;
-  color: var(--ink-2);
-  background-color: #f8f6f1;
-  border: 1px solid #d3cec3;
-  border-top: 0;
-  border-radius: 0 0 6px 6px;
-  box-shadow: inset 0 -4px 0 #e3dfd5, 0 2px 5px rgba(40, 34, 24, .07);
-  transition: color .5s ease, background-color .6s ease, border-color .6s ease, box-shadow .6s var(--ease), transform .6s var(--ease);
-}
-.tabs button:hover { color: var(--ink); border-color: #d3cec3; transform: translateY(1.5px); box-shadow: inset 0 -3px 0 #e3dfd5, 0 1px 3px rgba(40, 34, 24, .07); }
-.tabs button:active { transform: translateY(2.5px); }
-.tabs button[aria-selected="true"] { color: #f8f6f1; background-color: var(--felt); border-color: var(--felt); box-shadow: inset 0 -3px 0 #6f271f, 0 1px 2px rgba(40, 34, 24, .12); transform: translateY(3px); }
-.tabs .n { opacity: 1; margin-left: .5em; color: var(--felt); transition: color .5s ease; }
-.tabs button[aria-selected="true"] .n { color: #f8f6f1; opacity: .8; }
+/* The work tabs are the contents line of the section: one bar as wide as the page, a column to each kind of work,
+   and one strip of felt that slides along the foot of it to the column you choose (js/site.js sets --ix and --iw). */
+.tabs { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); flex-wrap: nowrap; gap: 0; margin: 0 0 2.6rem; background: var(--paper); border: solid var(--rule); border-width: 1px 0; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs::after { content: ""; position: absolute; left: 0; bottom: 0; width: var(--iw, 0); height: 3px; background: var(--felt); transform: translateX(var(--ix, 0)); transition: transform .5s var(--ease), width .5s var(--ease); }
+.tabs button { display: grid; gap: .3rem; justify-items: start; align-content: center; padding: 1.05rem clamp(.8rem, 1.6vw, 1.4rem) 1.2rem; border: 0; border-left: 1px solid var(--rule); background: none; font-family: var(--serif); font-size: clamp(1.16rem, 1.45vw, 1.42rem); line-height: 1.2; letter-spacing: -.005em; text-align: left; text-transform: none; white-space: nowrap; color: var(--ink-3); scroll-snap-align: start; transition: color .3s, background-color .4s; }
+.tabs button:first-child { border-left: 0; }
+.tabs button:hover { color: var(--ink); background: rgba(249, 247, 242, .6); }
+.tabs button:hover, .tabs button[aria-selected="true"] { border-color: var(--rule); }
+.tabs button[aria-selected="true"] { color: var(--ink); background: var(--ivory); }
+.tabs button:focus-visible { outline-offset: -4px; }
+.tabs .n { margin: 0; opacity: 1; font-family: var(--mono); font-size: .7rem; letter-spacing: .02em; color: var(--ink-3); transition: color .3s; }
+.tabs button[aria-selected="true"] .n { color: var(--felt); }
 
-/* The section tabs beside the keyboard, and each section's own label, are small ivory keys too. */
-.oct { width: 25px; padding: 9px 0; color: var(--ink-2); background: #f8f6f1; border: 1px solid #d3cec3; border-left: 0; border-radius: 0 5px 5px 0; box-shadow: inset -3px 0 0 #e3dfd5, 1px 1px 4px rgba(40, 34, 24, .08); transition: color .5s ease, background-color .6s ease, border-color .6s ease, box-shadow .6s var(--ease); }
-.oct:hover { color: var(--felt); border-color: #d3cec3; box-shadow: inset -2px 0 0 #e3dfd5, 0 1px 2px rgba(40, 34, 24, .08); }
-.oct.on, .oct.on:hover { color: #f8f6f1; background: var(--felt); border-color: var(--felt); box-shadow: inset -3px 0 0 #6f271f; }
+/* The section names beside the keyboard read level, like an index: a tick at each one's C, longer and in felt for the part
+   you are reading. js/roll.js marks the ones that stand over a band (.band) or over the ebony one (.dark). */
+.oct, .oct:hover, .oct.on, .oct.on:hover { left: calc(var(--kb) + 8px); width: auto; height: 34px; padding: 0; border: 0; background: none; color: var(--ink-3); }
+.oct { justify-content: flex-start; align-items: center; gap: 8px; font-family: var(--serif); font-size: 1rem; letter-spacing: 0; text-transform: none; transition: color .3s; }
+.oct > span { writing-mode: horizontal-tb; transform: none; max-height: none; line-height: 1.5; }
+.oct:not(.band) > span { text-shadow: 0 0 5px var(--paper), 0 0 5px var(--paper), 0 0 3px var(--paper), 0 0 2px var(--paper), 0 0 2px var(--paper); }  /* holes pass behind the words, not through them */
+.oct::before { position: static; flex: none; width: 8px; height: 1px; background: currentColor; transition: width .45s var(--ease); }
+.oct::after { display: none; }
+.oct:hover { color: var(--ink); }
+.oct:hover::before { width: 13px; }
+.oct.on, .oct.on:hover { color: var(--felt); }
+.oct.on::before { width: 18px; height: 2px; }
+.oct.dark { color: #a8a298; }
+.oct.dark:hover { color: #f3f0ea; }
+.oct.dark.on, .oct.dark.on:hover { color: var(--brass); }
 .mark:not(.fine) { color: var(--ink-2); background: var(--ivory); border: 0; border-radius: 4px; padding: 1rem .5rem; box-shadow: 0 0 0 1px #d3cec3, inset 0 -3px 0 var(--ink-2); letter-spacing: .18em; }
 
 /* Every info box on the site behaves the same: a black top edge, and when you point at it a felt-red line
@@ -86,29 +93,35 @@
 .now, .case { transition: transform .7s var(--ease); }
 .now:hover, .case:hover, .facts-row.anim.in > div:hover, .facts-row > div:hover { transform: translateY(2px); }
 
-/* a link that should look like something to press */
-.btn, .crumb a, .copy {
+/* Buttons are words on a hairline; pointing at one draws felt along it. The one that matters most, the resume, is solid. */
+.btn, .links a.btn, .crumb a, .copy, .links.icons a {
+  --line: var(--rule);
   display: inline-flex;
   align-items: center;
-  gap: .55em;
-  font-family: var(--mono);
-  font-size: .7rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  gap: .55rem;
+  margin: 0;
+  padding: .5rem 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--felt), var(--felt)) 0 100% / 0 2px no-repeat, linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  text-transform: none;
   text-decoration: none;
   color: var(--ink);
-  background: var(--ivory);
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  padding: .55rem 1rem .5rem;
-  margin: 0;
   cursor: pointer;
-  transition: background .25s, color .25s, border-color .25s, transform .2s var(--ease);
+  transition: background-size .45s var(--ease), background-color .3s, color .3s;
 }
+.btn:hover, .links a.btn:hover, .crumb a:hover, .copy:hover, .links.icons a:hover { color: var(--felt); background-size: 100% 2px, 100% 1px; }
 .btn::after { content: "\2192"; transition: transform .3s var(--ease); }
-.btn:hover, .crumb a:hover, .copy:hover { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
 .btn:hover::after { transform: translateX(4px); }
-.btn:active, .crumb a:active, .copy:active { transform: translateY(1px); }
+.btn[download]::after { content: "\2193"; }
+.btn[download]:hover::after { transform: translateY(2px); }
+.links.icons { gap: .6rem 1.7rem; align-items: center; }
+.links.icons svg { width: 18px; height: 18px; }
+.hero .links.icons a[href="cv.html"], .links a.btn[download] { padding: .62rem 1.25rem; border-radius: 2px; background: var(--ink); color: var(--ivory); }
+.hero .links.icons a[href="cv.html"]:hover, .links a.btn[download]:hover { background: var(--felt); color: var(--ivory); }
 
 /* the small print over a card: a small dot leads it */
 .card .meta > span:first-child::before, .case .meta > span:first-child::before { content: ""; display: inline-block; width: .5em; height: .5em; border-radius: 50%; background: var(--ink-3); margin-right: .6em; vertical-align: .05em; }
@@ -124,13 +137,6 @@
 .st.des, .st.sim { color: var(--ink-2); background: rgba(79, 75, 70, .12); }
 .st.todo { color: var(--felt); background: var(--felt-wash); }
 
-/* the sound switch floats over every band, so on wide screens it carries its own scrap of paper */
-@media (min-width: 1200px) {
-  .roll-cap button { background: var(--ivory); padding: .34rem .75rem .28rem; border: 1px solid var(--rule); border-radius: 999px; }
-  .roll-cap button:hover { border-color: var(--felt); }
-  .roll-quiet .roll-cap .roll-sound:not(:hover, :focus-visible) { opacity: .9; }
-}
-
 /* ---------- info blocks arrive a row at a time (js/site.js adds .anim, then .in) ---------- */
 
 .anim .a { opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease), transform .7s var(--ease), border-color .3s; transition-delay: calc(var(--i, 0) * 90ms + 80ms); }
@@ -145,9 +151,6 @@
 .facts-row > div { background: var(--ivory); padding: .95rem 1.1rem 1.1rem; box-shadow: 0 1px 0 var(--rule); }
 .facts-row.anim.in > div { transition: opacity .6s var(--ease), transform .7s var(--ease); transition-delay: 0s; }
 .facts-row dt { font-size: .68rem; margin-bottom: .5rem; }
-.links.icons a { transition: color .25s, transform .3s var(--ease); }
-.links.icons a:hover { transform: translateY(-3px); }
-.links.icons a:active { transform: translateY(0); }
 
 /* ---------- work ---------- */
 
@@ -191,17 +194,47 @@
 
 /* ---------- about, on ivory ---------- */
 
-.about { align-items: start; }
-.about > div > p:first-child { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.34; font-weight: 300; letter-spacing: -.008em; }
-.portrait { justify-self: end; max-width: 340px; }
+/* two even columns, each centred against the other: the words and the portrait, then the key facts and the details */
+.about, .profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem clamp(2.4rem, 5vw, 6rem); align-items: center; }
+.about h2 { margin-top: 0; }
+.about h2 + p { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.34; font-weight: 300; letter-spacing: -.008em; }
+.portrait { position: relative; justify-self: center; width: 100%; max-width: clamp(300px, 27vw, 440px); }
 .portrait img { border-radius: 2px; aspect-ratio: 4 / 5; filter: none; box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--ink-3); }
-.portrait figcaption { margin-top: 1.1rem; }
-.facts { border-top: 2px solid var(--ink); }
+
+.profile { margin-top: clamp(4rem, 9vh, 6rem); padding-top: clamp(2.2rem, 5vh, 3.2rem); border-top: 1px solid var(--rule); }
+.profile p, .profile dl, .profile dd { margin: 0; }
+.keyfacts { align-self: start; }  /* stays put while a drop-down opens beside it */
+.kf-deg { font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 300; line-height: 1.3; letter-spacing: -.008em; }
+.kf-deg > span { display: block; margin-top: .25rem; font-size: 1.05rem; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }
+.nw { white-space: nowrap; }
+.kf-nums { display: flex; flex-wrap: wrap; gap: 1rem clamp(2rem, 4vw, 4rem); padding: 1.5rem 0 1.6rem; }
+.kf-nums > div { display: flex; flex-direction: column-reverse; }
+.kf-nums dd { font-size: clamp(2.5rem, 4vw, 3.6rem); font-weight: 280; line-height: 1; letter-spacing: -.03em; color: var(--felt); font-variant-numeric: lining-nums; }
+.kf-nums small { font-size: .42em; letter-spacing: 0; color: var(--ink-2); }
+.kf-nums dt { margin-top: .45rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.kf-like { max-width: 30rem; font-size: 1.05rem; line-height: 1.5; }
+.kf-like .small { display: block; margin-bottom: .3rem; }
+
+/* drop-downs: a name, a line that says what is inside, and the detail when it is asked for */
+.drops { border-top: 1px solid var(--rule); }
+.drop { border-bottom: 1px solid var(--rule); interpolate-size: allow-keywords; }
+.drop summary { position: relative; display: grid; gap: .1rem; padding: 1.15rem 3rem 1.2rem 0; list-style: none; cursor: pointer; }
+.drop summary::-webkit-details-marker { display: none; }
+.drop-t { font-size: 1.36rem; line-height: 1.25; transition: color .3s; }
+.drop-s { font-size: 1rem; line-height: 1.4; color: var(--ink-2); }
+.drop summary::after { content: ""; position: absolute; right: .5rem; top: 50%; width: .6rem; height: .6rem; margin-top: -.5rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .4s var(--ease), margin .4s var(--ease), color .3s; }
+.drop[open] summary::after { transform: rotate(225deg); margin-top: -.15rem; }
+.drop summary:hover .drop-t, .drop summary:hover::after { color: var(--felt); }
+.drop::details-content { height: 0; overflow: hidden; transition: height .45s var(--ease), content-visibility .45s allow-discrete; }
+.drop[open]::details-content { height: auto; }
+.drop-b { display: grid; gap: .8rem; padding: .2rem 0 1.6rem; font-size: 1rem; line-height: 1.5; }
+.drop .term { grid-template-columns: 8.5rem minmax(0, 1fr); }
+.drop .term-h { font-weight: 500; }
+.profile .o-note { font-size: .95rem; color: var(--ink-2); }
 
 /* ---------- photographs, on sand, in their watercolour washes ---------- */
 
 #photographs .rows { --pht: clamp(160px, 18vw, 270px); }
-.ro-t { font-size: 1.05rem; }
 
 /* ---------- the closing section, the one ebony band ---------- */
 
@@ -227,20 +260,11 @@
 .lb .lb-x { background: #f3f0ea; color: #171614; box-shadow: none; }
 .lb .lb-x:hover { background: var(--brass); color: #171614; }
 
-/* ---------- the home page says each section's name once beside the keys and once as its heading; the third copy is hidden there ---------- */
+/* ---------- each section's name shows once beside the keys and once as its heading; the third copy is hidden (js/roll.js still reads it for the tabs) ---------- */
 
-body:not(.work-page) .page > .sec > .mark:not(.fine) { display: none; }
+.page > .sec > .mark:not(.fine) { display: none; }
+@media (min-width: 760px) { .page > .sec > .mark.fine { display: none; } }  /* on a phone it heads the closing section */
 .prose li::marker { color: var(--ink-3); }
-
-/* ---------- off the wide layout the sound switch is a small round key in the corner (its words stay for screen readers) ---------- */
-
-@media (max-width: 1199px) {
-  .roll-cap .ctl .roll-sound { position: relative; width: 42px; height: 42px; min-height: 0; padding: 0; border-radius: 50%; font-size: 0; color: var(--ink-3); background: var(--ivory); border: 1px solid #d3cec3; box-shadow: 0 2px 8px rgba(30, 25, 20, .12); transition: color .4s ease, background-color .4s ease, border-color .4s ease; }
-  .roll-cap .ctl .roll-sound::before { content: "\266A"; font-family: var(--serif); font-size: 1.25rem; line-height: 42px; }
-  .roll-cap .ctl .roll-sound::after { content: ""; position: absolute; left: 9px; right: 9px; top: 50%; height: 1.5px; background: currentColor; transform: rotate(-45deg); transition: opacity .4s ease; }
-  .roll-cap .ctl .roll-sound[aria-pressed="true"] { color: var(--ivory); background: var(--felt); border-color: var(--felt); }
-  .roll-cap .ctl .roll-sound[aria-pressed="true"]::after { opacity: 0; }
-}
 
 /* ---------- the resume and not-found pages: no roll there, but the keys still run down the edge ---------- */
 
@@ -261,10 +285,7 @@ body:has(> main.cv)::before, body:has(> main.nf)::before {
     repeating-linear-gradient(#fbfaf6 0 21px, #d4d0c8 21px 22px);
 }
 main.cv, main.nf { padding-left: calc(46px + 18px); }
-main.cv h1::before, main.nf h1::before { content: ""; display: block; width: 2.4rem; height: 3px; background: var(--ink); margin-bottom: 1rem; }
-main.cv .links, main.nf .links { gap: .6rem; align-items: center; }
-.links a.btn { padding: .55rem 1rem .5rem; margin: 0; border: 1px solid var(--ink); }
-.links a.btn:hover { color: var(--ivory); border-color: var(--ink); }
+main.cv .links, main.nf .links { gap: .6rem 1.7rem; align-items: center; }
 main.cv .crumb { margin-bottom: 1.6rem !important; }
 .mini-foot { position: relative; z-index: 3; background: var(--ebony); color: #cbc6bc; padding: 2.4rem clamp(24px, 6vw, 84px) 2.6rem calc(46px + clamp(24px, 6vw, 84px)); display: flex; flex-wrap: wrap; gap: .8rem 2rem; align-items: baseline; justify-content: space-between; font-size: .9rem; }
 .mini-foot a { color: #f3f0ea; font-size: clamp(1.15rem, 2.2vw, 1.6rem); font-weight: 300; text-decoration: none; background: linear-gradient(var(--brass), var(--brass)) 0 100% / 0 2px no-repeat; transition: background-size .6s var(--ease), color .3s; overflow-wrap: anywhere; }
@@ -278,9 +299,6 @@ main.nf { min-height: calc(100vh - 8rem); }
 
 /* ---------- narrower ---------- */
 
-@media (max-width: 1100px) {
-  .portrait { justify-self: start; }
-}
 @media (max-width: 980px) {
   .case-grid { grid-template-columns: minmax(0, 1fr); }
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -294,16 +312,15 @@ main.nf { min-height: calc(100vh - 8rem); }
   .name { font-size: clamp(40px, 12.5vw, 64px); }
   .sec h2 { font-size: clamp(30px, 8.6vw, 40px); }
   .sec-note { font-size: 1.04rem; margin-bottom: 1.8rem; }
-  /* the keys become one row you can swipe along */
-  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--page-r) * -1); padding: 0 var(--page-r) 8px 0; scroll-snap-type: x proximity; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tabs button { flex: none; scroll-snap-align: start; white-space: nowrap; min-height: 46px; }
+  /* the bar becomes a row you can swipe along */
+  .tabs { margin-right: calc(var(--page-r) * -1); }
+  .tabs button { padding: .85rem 1.1rem 1rem; }
+  .tabs button:first-child { padding-left: .8rem; }
   .card h3 { font-size: 1.36rem; }
   .card > h3::after { opacity: 1; transform: none; }
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .steps > li { padding-left: 2.5rem; }
   .case-photos { margin-right: calc(clamp(1.1rem, 2.4vw, 2rem) * -1); }
-  .portrait { max-width: 240px; }
   #photographs .rows { --pht: 42vw; }
   .foot .email { font-size: min(6.1vw, 30px); }
   .now { padding: 1rem; }
@@ -316,7 +333,7 @@ main.nf { min-height: calc(100vh - 8rem); }
 .small { font-size: .74rem; }
 .facts-row dt { font-size: .72rem; }
 .now dt, .facts dt { font-size: .7rem; }
-.fig figcaption, .jrow figcaption, .portrait figcaption { font-size: .74rem; }
+.fig figcaption, .jrow figcaption { font-size: .74rem; }
 .ledger th, .data th { font-size: .7rem; }
 .st { font-size: .68rem; }
 .ro-m, .lb-cap .m { font-size: .74rem; }
@@ -325,29 +342,6 @@ main.nf { min-height: calc(100vh - 8rem); }
 .facts-row > div, .now, .case { box-shadow: 0 1px 0 var(--rule), 0 6px 18px -12px rgba(40, 34, 24, .35); }
 #photographs { --rule: #c4b9a3; --rule-2: #d4cab6; }
 
-/* icon links say what they are */
-.links.icons { gap: .7rem; }
-.links.icons a { display: inline-flex; align-items: center; gap: .55rem; margin: 0; padding: .45rem .9rem .45rem .7rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; transition: color .4s ease, border-color .4s ease, transform .4s var(--ease); }
-.links.icons a:hover { border-color: var(--felt); transform: translateY(-2px); }
-.links.icons svg { width: 20px; height: 20px; }
-.hero .links.icons a { background: var(--ivory); }
-
-/* coursework: this term and the top grades show; the rest opens */
-.term { grid-template-columns: 8.5rem minmax(0, 1fr); }
-.term .o-note { display: inline; margin: 0 0 0 .4em; font-size: .9rem; color: var(--ink-2); }
-.more-terms { margin-top: .1rem; }
-.more-terms summary { list-style: none; cursor: pointer; width: fit-content; }
-.more-terms summary::-webkit-details-marker { display: none; }
-.more-terms summary span { display: inline-flex; align-items: center; gap: .55em; font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--ink); border-radius: 999px; padding: .4rem .9rem .36rem; background: var(--paper); transition: background .3s, color .3s; }
-.more-terms summary span::after { content: "+"; font-size: 1.1em; line-height: 1; transition: transform .4s var(--ease); }
-.more-terms[open] summary span::after { transform: rotate(45deg); }
-.more-terms summary:hover span { background: var(--ink); color: var(--paper); }
-.more-terms .term { margin-top: .75rem; animation: term-in .5s var(--ease) both; }
-.more-terms .term:nth-of-type(2) { animation-delay: .06s; }
-.more-terms .term:nth-of-type(3) { animation-delay: .12s; }
-.more-terms .term:nth-of-type(4) { animation-delay: .18s; }
-@keyframes term-in { from { opacity: 0; transform: translateY(8px); } }
-
 /* tables no wider than their words need */
 .data { max-width: 46rem; }
 .data td:first-child { width: 44%; }
@@ -355,18 +349,10 @@ main.nf { min-height: calc(100vh - 8rem); }
 
 @media (max-width: 759px) {
   .term { grid-template-columns: minmax(0, 1fr); }
-  .links.icons a { padding: .5rem .85rem .5rem .65rem; }
   .data td:first-child { width: 40%; }
 }
-@media (prefers-reduced-motion: reduce) { .more-terms .term { animation: none; } }
 
 /* ---------- audit, polish ---------- */
-
-/* The tabs beside the keys are all the same height, one to an octave, so the gaps between them are even.
-   The one for the part you are reading reaches further out sideways; its height does not change. */
-.oct { box-sizing: border-box; height: calc(var(--oct-h, 110px) - 10px); padding: 0; align-items: center; transition: color .5s ease, background-color .6s ease, border-color .6s ease, box-shadow .6s var(--ease), width .6s var(--ease); }
-.oct > span { max-height: calc(var(--oct-h, 110px) - 18px); }
-.oct.on, .oct.on:hover { width: 34px; padding: 0; }
 
 /* project pages have more parts than the home page, so their Contact tab is left out and the rest stay evenly spaced */
 body.work-page .oct.fine { display: none; }
@@ -374,19 +360,52 @@ body.work-page .oct.fine { display: none; }
 /* the closing section's label matches the others: small capitals in a box, not sideways italics */
 .mark.fine { padding: 1rem .5rem; border: 0; border-radius: 4px; background: none; box-shadow: 0 0 0 1px var(--rule); color: var(--ink-2); font-family: var(--mono); font-size: .72rem; font-style: normal; letter-spacing: .18em; text-transform: uppercase; text-orientation: sideways; }
 
-/* the work keys stay on one row under their felt at every width; a long row scrolls sideways */
-.tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 8px; scroll-snap-type: x proximity; }
-.tabs::-webkit-scrollbar { display: none; }
-.tabs button { flex: none; scroll-snap-align: start; white-space: nowrap; }
-
-/* photographs drift more slowly, and only while they are on screen (js/site.js sets .live) */
-.strip.sliding .track { animation-duration: 130s; }
+/* photographs slide past only while they are on screen (js/site.js sets .live) */
+.strip.sliding .track { animation-duration: 55s; }
 .strip.sliding:not(.live) .track { animation-play-state: paused; }
 
 @media (max-width: 759px) {
-  .oct { width: 24px; }
-  .oct.on, .oct.on:hover { width: 30px; padding: 0; }
   .mark.fine { padding: .5rem .8rem; font-size: .7rem; }
+}
+
+/* ---------- December 2026: the content starts close to the keys ---------- */
+
+:root { --stage: clamp(140px, 12.5vw, 240px); }
+.mark { margin-right: clamp(10px, 1.4vw, 24px); }
+/* the hint sits under the links, where it is read once */
+.roll-cap { position: static; width: auto; max-width: 34rem; margin-top: 2rem; text-shadow: none; }
+/* small text over the roll lies on its own soft-edged scrap of plain paper, so a passing hole never strikes through a line */
+.hero :is(.lede p, .dek, .kicker, .crumb a, .links li, .roll-hint), .card :is(.meta, h3, p), .prose :is(p, ul, ol, table) { background-color: var(--paper); box-shadow: 0 0 9px 7px var(--paper); }
+.hero :is(.lede p, .dek, .kicker, .roll-hint) { width: fit-content; }
+/* sound is a small icon beside the keys; on a phone, in the corner */
+.roll-cap .ctl { position: fixed; z-index: 30; left: calc(var(--kb) + 42px); bottom: 26px; margin: 0; flex-direction: column-reverse; gap: 4px; }
+.roll-cap .ctl button { display: grid; place-items: center; width: 36px; height: 36px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--ivory); box-shadow: none; color: var(--ink-3); transition: color .3s, background-color .3s; }
+.roll-cap .ctl button[hidden] { display: none; }
+.roll-cap .ctl svg { display: block; width: 21px; height: 21px; }
+.roll-cap .ctl button:hover { color: var(--felt); background: #efe3dc; }
+.roll-cap .roll-sound[aria-pressed="true"] { color: var(--felt); }
+.roll-sound .waves, .roll-sound .slash { transition: opacity .3s; }
+.roll-sound[aria-pressed="false"] .waves, .roll-sound[aria-pressed="true"] .slash { opacity: 0; }
+
+/* where the margin can't hold the names level, they turn to read up the side */
+@media (max-width: 1023px) {
+  :root { --stage: 92px; }
+  .oct, .oct:hover, .oct.on, .oct.on:hover { left: calc(var(--kb) + 6px); width: 26px; height: calc(var(--oct-h, 110px) - 10px); }
+  .oct { flex-direction: column-reverse; justify-content: center; gap: 6px; font-size: .95rem; }
+  .oct > span { writing-mode: vertical-rl; transform: rotate(180deg); max-height: calc(var(--oct-h, 110px) - 30px); line-height: 1; }
+  .oct::before, .oct:hover::before { width: 1px; height: 6px; transition: height .45s var(--ease); }
+  .oct.on::before { width: 2px; height: 12px; }
+}
+@media (max-width: 900px) {
+  .about, .profile { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 300px; justify-self: start; margin: .6rem 0 1.6rem 7px; width: calc(100% - 14px); }
+}
+@media (max-width: 759px) {
+  :root { --stage: 0px; }
+  .oct, .oct:hover, .oct.on, .oct.on:hover { left: calc(var(--kb) + 1px); width: 22px; }
+  .drop .term { grid-template-columns: minmax(0, 1fr); }
+  .roll-cap .ctl { left: auto; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .roll-cap .ctl button { width: 42px; height: 42px; background: var(--ivory); box-shadow: 0 1px 6px rgba(30, 25, 20, .16); }
 }
 
 @media print {

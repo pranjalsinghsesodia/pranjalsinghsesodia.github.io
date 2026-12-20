@@ -15,15 +15,18 @@
   const cap = document.querySelector('.roll-cap');
   const hint = cap.querySelector('.roll-hint');
   const soundBtn = cap.querySelector('.roll-sound');
-  const clearBtn = cap.querySelector('.roll-clear');
+  // the sound switch is an icon; its words are the tooltip and what a screen reader says
+  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const name = (b, words) => { b.title = words; b.setAttribute('aria-label', words); };
+  soundBtn.innerHTML = icon('<path d="M4 9.6v4.8h3.2l4.6 3.9V5.7L7.2 9.6z"/><g class="waves"><path d="M15.2 9.3a3.9 3.9 0 0 1 0 5.4"/><path d="M17.9 6.8a7.4 7.4 0 0 1 0 10.4"/></g><path class="slash" d="m15.6 9.9 4.2 4.2m0-4.2-4.2 4.2"/>');
 
   const LOW = 21, KEYS = 88;          // the full keyboard, A0 to C8, bass at the bottom of the page
   const BEATS = 24;                   // eight bars of 3/4, then the roll comes round again
   const PENTA = [2, 4, 6, 9, 11];     // D major pentatonic, so punched notes sit well with the waltz
   const BLACK = [1, 3, 6, 8, 10];
-  const TEMPO = 56 / 60;              // beats a second while it plays: slow, for listening with half an ear
+  const TEMPO = 56 / 60;              // beats a second, with sound or without: slow, for listening with half an ear
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DRIFT = reduced ? 0 : .18;    // beats a second while it's quiet
+  const DRIFT = reduced ? 0 : TEMPO;  // the same when muted; only a visitor who asked for less motion gets a still roll
   const PEDAL = -1;                   // the sustain pedal's perforation: it's read, not drawn
   const TYPE = { a: 62, s: 64, d: 66, f: 69, g: 71, h: 74, j: 76, k: 78, l: 81, ';': 83 };
   const MASTER = .12;                 // overall loudness: kept very low, a background murmur even with speakers at full
@@ -120,7 +123,7 @@
       paper, fibreA: 'rgba(255,255,255,.45)', fibreB: 'rgba(70,62,48,.05)',
       hole: 'rgba(36,33,29,.86)', line: 'rgba(150,58,47,.36)', print: 'rgba(100,88,66,.6)',
       ivory: ['#e2ded5', '#fbfaf6'], seam: 'rgba(80,72,60,.3)', ebony: ['#121110', '#38342f'], felt: '#8a3329', label: 'rgba(80,75,67,.8)',
-      press: 'rgba(196,140,60,', wash: 'rgba(140,110,50,', ghost: 'rgba(36,33,29,.5)', chad: '#d8d3c8', shade: 'rgba(40,34,24,.15)', fog: .94,
+      press: 'rgba(196,140,60,', wash: 'rgba(140,110,50,', ghost: 'rgba(36,33,29,.5)', chad: '#d8d3c8', shade: 'rgba(40,34,24,.15)', fog: .76,
     };
   }
 
@@ -272,19 +275,21 @@
     });
   }
 
-  // A quiet patch of paper behind the reading column, so text never sits on a busy roll.
+  // A quiet patch of paper from the keys to the end of the reading column, so neither the text nor the section names
+  // beside the keys sit on a busy roll. It is fully plain under the names, and starts softly to keep the keys' shadow.
   function placeFog() {
     const col = document.querySelector('[data-fog]');
     if (!fog || !col) return;
     const r = col.getBoundingClientRect();
     const feather = 72;
-    const left = Math.max(KB, r.left - feather), right = Math.min(W, r.right + feather);
-    const a = colors.fog - (narrow ? .05 : 0);
-    const solid = rgba(colors.paper.length > 3 ? colors.paper : '#f1efea', a);
-    const fl = Math.max(0, r.left - left), fr = Math.max(0, right - r.right);
+    const left = KB, right = Math.min(W, r.right + feather);
+    const a = colors.fog + (narrow ? .08 : 0);
+    const paper = colors.paper.length > 3 ? colors.paper : '#f1efea';
+    const solid = rgba(paper, a);
+    const fl = Math.max(0, r.left - left), names = Math.min(fl, 130), fr = Math.max(0, right - r.right);
     fog.style.left = left + 'px';
     fog.style.width = (right - left) + 'px';
-    fog.style.background = `linear-gradient(to right, ${rgba(colors.paper, 0)}, ${solid} ${fl}px, ${solid} calc(100% - ${fr}px), ${rgba(colors.paper, 0)})`;
+    fog.style.background = `linear-gradient(to right, ${rgba(paper, 0)}, ${rgba(paper, 1)} 10px, ${rgba(paper, 1)} ${names}px, ${solid} ${fl}px, ${solid} calc(100% - ${fr}px), ${rgba(colors.paper, 0)})`;
   }
 
   // ---------- playing ----------
@@ -362,7 +367,6 @@
     for (let i = holes.length - 1; i >= 0; i--) if (holes[i].spent) holes.splice(i, 1);
     dirty = 1;
     save();
-    changed();
   }
 
   function tick(now) {
@@ -427,7 +431,6 @@
   }
   function aim() {
     const open = opening();
-    document.documentElement.classList.toggle('roll-quiet', open < .5);
     const focus = coarse ? 0 : Math.max(open, near, Math.min(1, attn));
     pAim = QUIET + (1 - QUIET) * (coarse ? open : focus);
     cAim = focus;
@@ -530,7 +533,6 @@
     if (h.on) start(h, 1, true);
     else blip(LOW + k, .5, 380);
     chads.push({ x, y: rowY(k), w: beatPx * .5, h: holeH(), vx: (Math.random() - .5) * 120, vy: -60 - Math.random() * 90, r: 0, vr: (Math.random() - .5) * 10, t: 0 });
-    changed();
     return h;
   }
 
@@ -548,12 +550,6 @@
     try {
       localStorage.setItem(STORE, JSON.stringify(holes.filter((h) => h.mine).map((h) => [h.k, +h.s.toFixed(3), +(h.e - h.s).toFixed(3)])));
     } catch (e) { /* not saved, still punched */ }
-  }
-
-  function changed() {
-    const n = holes.filter((h) => h.mine).length;
-    clearBtn.hidden = !n;
-    clearBtn.textContent = n === 1 ? 'Clear your note' : `Clear your ${n} notes`;
   }
 
   // A mouse punches on click: one click, one note, and dragging afterwards adds nothing and stretches nothing.
@@ -574,16 +570,6 @@
   });
   document.documentElement.addEventListener('pointerleave', () => { hover = null; near = 0; });
 
-  clearBtn.addEventListener('click', () => {
-    for (let i = holes.length - 1; i >= 0; i--) {
-      if (holes[i].mine) { if (holes[i].on) stop(holes[i]); holes.splice(i, 1); }
-    }
-    live.clear();
-    drawTile();
-    save();
-    changed();
-  });
-
   // ---------- playing the keys: by pointer, or the home row of a computer keyboard ----------
   // Either way the note is punched at the keys as it sounds, like a recording piano.
 
@@ -602,7 +588,6 @@
     if (trim()) drawTile();
     start(h, 1, true);
     live.set(id, h);
-    changed();
   }
   function lift(id) {
     if (live.delete(id)) { dirty = 1; save(); }
@@ -774,10 +759,10 @@
     out.gain.setTargetAtTime(v, ac.currentTime, .12);
   }
 
-  // The button says what's true: on, off, or on but waiting for the browser to allow it.
+  // The icon shows on or off; its name also says when it is on but waiting for the browser to allow it.
   function label() {
     soundBtn.setAttribute('aria-pressed', String(soundOn));
-    soundBtn.textContent = !soundOn ? 'Sound off' : playing() ? 'Sound on' : `Sound on · ${coarse ? 'tap' : 'click'} anywhere to start`;
+    name(soundBtn, !soundOn ? 'Sound off' : playing() ? 'Sound on' : `Sound on · ${coarse ? 'tap' : 'click'} anywhere to start`);
   }
 
   function setSound(on, quietly) {
@@ -877,10 +862,24 @@
       const r = keyRects[t.k], half = t.a.offsetHeight / 2 + 4;
       t.a.style.top = clamp((r.y0 + r.y1) / 2, half, H - half) + 'px';
     });
+    ground();
+  }
+
+  // The names beside the keys take their colour from the ground they stand on: roll paper, a section's band, or the ebony one.
+  const bands = [...document.querySelectorAll('#about, #photographs, .foot')];
+  function ground() {
+    const spans = bands.map((b) => { const q = b.getBoundingClientRect(); return [q.top, q.bottom, b.classList.contains('foot')]; });
+    tabs.forEach((t) => {
+      const y = t.a.offsetTop; // its middle: the tab is centred on its top
+      const on = spans.find(([a, b]) => a <= y && y < b);
+      t.a.classList.toggle('band', !!on);
+      t.a.classList.toggle('dark', !!on && on[2]);
+    });
   }
 
   function findActive() {
     if (!tabs.length) return;
+    ground();
     const line = window.innerHeight * .42;
     let cur = tabs[0];
     for (const t of tabs) if (t.el.getBoundingClientRect().top <= line) cur = t;
@@ -918,6 +917,5 @@
   findActive();
   addEventListener('load', () => setTimeout(findActive, 50)); // after the browser restores a reloaded page's scroll
   layout();
-  changed();
   requestAnimationFrame((now) => { last = now; requestAnimationFrame(tick); });
 })();

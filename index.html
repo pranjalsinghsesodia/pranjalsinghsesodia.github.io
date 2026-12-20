@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap">
-<link rel="stylesheet" href="css/site.css?v=20261109h">
-<link rel="stylesheet" href="css/refresh.css?v=20261113a">
+<link rel="stylesheet" href="css/site.css?v=20261220h">
+<link rel="stylesheet" href="css/refresh.css?v=20261220h">
 <script>(function (d) {
   // 'js' lets entrance animations take over; the loading screen shows once per visit
   d.classList.add('js');
@@ -49,10 +49,10 @@
             <p>I’m a third-year Mechanical Engineering student at NSUT, New Delhi, with a keen interest in robotics, actuators, mechanisms, and the process of bringing ideas to life.</p>
           </div>
         </div>
-        <figure class="hero-photo intro"><img src="media/me/presenting.jpg" width="620" height="620" alt="Pranjal speaking at a lectern with a laptop, slides on the screen behind"></figure>
+        <figure class="hero-photo intro"><img src="media/me/studio.jpg?v=3" width="1200" height="1200" alt="Portrait of Pranjal, smiling, in glasses and a black shirt against a dark background"></figure>
       </div>
       <dl class="facts-row intro">
-        <div><dt>Academic stats</dt><dd><em class="key">Top 9% of the class</em><br>Dept. Rank: 19/215<br>CGPA: 8.07/10</dd></div>
+        <div><dt>Academic stats</dt><dd><em class="key">Top 10% of the class</em><br>Dept. Rank: 19/203<br>CGPA: 8.07/10</dd></div>
         <div><dt>Studying</dt><dd>B.Tech. Mechanical Engineering, NSUT, <span style="white-space:nowrap">2024-28</span></dd></div>
         <div><dt>Publication</dt><dd>First-author review, <i>Next Research</i> (Elsevier), 2026</dd></div>
       </dl>
@@ -64,7 +64,7 @@
       <div class="roll-cap">
         <p class="roll-hint">Click on the keys to interact :)
 (ps: with sound on, you can also use a-;)</p>
-        <div class="ctl"><button class="roll-sound" type="button" aria-pressed="false">Sound off</button><button class="roll-clear" type="button" hidden>Clear your notes</button></div>
+        <div class="ctl"><button class="roll-sound" type="button" aria-pressed="false">Sound off</button></div>
       </div>
     </div>
   </header>
@@ -74,11 +74,11 @@
     <div class="body" data-tabs>
       <h2 id="h-work">Work</h2>
       <div class="tabs" role="tablist" aria-label="Kinds of work">
-        <button type="button" role="tab" id="tab-robotics" aria-controls="p-robotics" aria-selected="true">Robotics<span class="n">2</span></button>
-        <button type="button" role="tab" id="tab-biomechanics" aria-controls="p-biomechanics" aria-selected="false">Biomechanics<span class="n">3</span></button>
-        <button type="button" role="tab" id="tab-fluids" aria-controls="p-fluids" aria-selected="false">Fluids<span class="n">1</span></button>
-        <button type="button" role="tab" id="tab-publications" aria-controls="p-publications" aria-selected="false">Publications<span class="n">1</span></button>
-        <button type="button" role="tab" id="tab-team" aria-controls="p-team" aria-selected="false">Team and school<span class="n">3</span></button>
+        <button type="button" role="tab" id="tab-robotics" aria-controls="p-robotics" aria-selected="true">Robotics <span class="n">2 projects</span></button>
+        <button type="button" role="tab" id="tab-biomechanics" aria-controls="p-biomechanics" aria-selected="false">Biomechanics <span class="n">3 projects</span></button>
+        <button type="button" role="tab" id="tab-fluids" aria-controls="p-fluids" aria-selected="false">Fluids <span class="n">1 project</span></button>
+        <button type="button" role="tab" id="tab-publications" aria-controls="p-publications" aria-selected="false">Publications <span class="n">1 paper</span></button>
+        <button type="button" role="tab" id="tab-team" aria-controls="p-team" aria-selected="false">Team and school <span class="n">3 entries</span></button>
       </div>
       <div class="panel" id="p-robotics" role="tabpanel" aria-labelledby="tab-robotics">
         <h3 class="panel-h">Robotics</h3>
@@ -190,24 +190,57 @@
   <section class="sec" id="about" aria-labelledby="h-about">
     <div class="mark" aria-hidden="true">About me</div>
     <div class="body">
-      <h2 id="h-about">About me</h2>
       <div class="about" data-reveal>
         <div>
+          <h2 id="h-about">About me</h2>
           <p>I’m a mechanical engineering student who never quite grew out of taking things apart to see how they work.</p>
           <p>Most days, that curiosity takes the form of designing something, figuring out mechanisms, keeping up with the industry, surviving classes, or working on self-paced projects. But engineering is only one of the ways I see the world.</p>
           <p>I also love admiring the beauty of nature and capturing little moments through a lens. Music is my escape from reality, a way to disappear into a world of my own for a while.</p>
           <p>I enjoy talking to people, so if you’re curious about something I’ve built, I’d much rather tell you about it in person than try to put it all into words here.</p>
           <p>If something catches your interest, feel free to ask &lt;3</p>
         </div>
-        <figure class="portrait"><img src="media/me/portrait.jpeg" width="510" height="907" alt="Pranjal, smiling, standing outside a university building" loading="lazy"><figcaption>That’s me.</figcaption></figure>
+        <figure class="portrait"><img src="media/me/speaking.jpg" width="992" height="1240" alt="Pranjal speaking into a microphone, with slides on the screen behind" loading="lazy"></figure>
       </div>
-      <dl class="facts" data-reveal>
-        <dt>Studying</dt><dd>B.Tech. Mechanical Engineering, NSUT (formerly NSIT), 2024-28. CGPA 8.07/10, in the top 9% of the department.</dd>
-        <dt>Coursework</dt><dd><div class="courses"><div class="term"><span class="term-h">This term</span><span>Robotics, Mechanical Design, Industrial Engineering, Basics of Electric Vehicles, Advanced Machining Processes, Product Design and Development, Indian Knowledge System (IKS).</span></div><div class="term"><span class="term-h">Grade O</span><span>Fluid Mechanics and Machines, Computer Programming, Basics of Analog and Digital Electronics. <span class="o-note"><span class="o" title="Grade O">O</span> is 10/10 GPA on NSUT’s grading scale.</span></span></div><details class="more-terms"><summary><span>Every semester</span></summary><div class="term"><span class="term-h">Semester IV</span><span>Theory of Machines, Control Systems, Manufacturing Processes II, Thermal Engineering II, Metrology and Statistical Quality Control.</span></div><div class="term"><span class="term-h">Semester III</span><span>Fluid Mechanics and Machines <span class="o" title="Grade O">O</span>, Strength of Materials, Manufacturing Processes I, Thermal Engineering I, Numerical Methods and Computation, Community Internship.</span></div><div class="term"><span class="term-h">Semester II</span><span>Computer Programming <span class="o" title="Grade O">O</span>, Engineering Mechanics, Materials Science and Engineering, Engineering and Machine Drawing, Mathematics II, Oscillations, Waves and Optics.</span></div><div class="term"><span class="term-h">Semester I</span><span>Basics of Analog and Digital Electronics <span class="o" title="Grade O">O</span>, Fundamentals of Electrical Engineering, Environment Science and Green Chemistry, Mathematics I, English.</span></div></details></div></dd>
-        <dt>Tools</dt><dd><div class="courses"><div class="term"><span class="term-h">Design</span><span>SolidWorks; linkage synthesis, tolerancing, DFM.</span></div><div class="term"><span class="term-h">Simulation</span><span>ANSYS Fluent, FEA and multi-body dynamics; Ansys Granta Selector; MATLAB.</span></div><div class="term"><span class="term-h">Control and vision</span><span>PID control, visual servoing, pose estimation, stereo calibration, depth estimation.</span></div><div class="term"><span class="term-h">Code</span><span>Python (OpenCV, NumPy, MediaPipe), C.</span></div><div class="term"><span class="term-h">Electronics</span><span>Raspberry Pi, ESP32, Arduino.</span></div><div class="term"><span class="term-h">Making</span><span>FDM and SLA printing.</span></div></div></dd>
-        <dt>Drawn to</dt><dd>Simulation for robotics; heat in actuators and grippers; gripper dynamics (contact, compliance, slip); surgical and rehabilitation devices.</dd>
-        <dt>School</dt><dd>Army Public School, Shankar Vihar, New Delhi: CBSE Class XII (PCM) 90%, Class X 90%.</dd>
-      </dl>
+      <div class="profile" data-reveal>
+        <div class="keyfacts">
+          <p class="kf-deg">B.Tech. Mechanical Engineering<span>NSUT (formerly NSIT), New Delhi, <span class="nw">2024-28</span></span></p>
+          <dl class="kf-nums">
+            <div><dt>CGPA</dt><dd>8.07<small>/10</small></dd></div>
+            <div><dt>Of the department</dt><dd><small>Top</small> 10%</dd></div>
+          </dl>
+          <p class="kf-like"><span class="small">Drawn to</span>Simulation for robotics, gripper dynamics, heat in actuators, surgical and rehabilitation devices.</p>
+        </div>
+        <div class="drops">
+          <details class="drop">
+            <summary><span class="drop-t">Coursework</span><span class="drop-s">Semesters I to V</span></summary>
+            <div class="drop-b">
+              <div class="term"><span class="term-h">Semester V, now</span><span>Robotics, Mechanical Design, Industrial Engineering, Basics of Electric Vehicles, Advanced Machining Processes, Product Design and Development, Indian Knowledge System (IKS).</span></div>
+              <div class="term"><span class="term-h">Semester IV</span><span>Theory of Machines, Control Systems, Manufacturing Processes II, Thermal Engineering II, Metrology and Statistical Quality Control.</span></div>
+              <div class="term"><span class="term-h">Semester III</span><span>Fluid Mechanics and Machines <span class="o" title="Grade O">O</span>, Strength of Materials, Manufacturing Processes I, Thermal Engineering I, Numerical Methods and Computation, Community Internship.</span></div>
+              <div class="term"><span class="term-h">Semester II</span><span>Computer Programming <span class="o" title="Grade O">O</span>, Engineering Mechanics, Materials Science and Engineering, Engineering and Machine Drawing, Mathematics II, Oscillations, Waves and Optics.</span></div>
+              <div class="term"><span class="term-h">Semester I</span><span>Basics of Analog and Digital Electronics <span class="o" title="Grade O">O</span>, Fundamentals of Electrical Engineering, Environment Science and Green Chemistry, Mathematics I, English.</span></div>
+              <p class="o-note"><span class="o">O</span> is the top grade, 10/10 on NSUT’s scale.</p>
+            </div>
+          </details>
+          <details class="drop">
+            <summary><span class="drop-t">Tools</span><span class="drop-s">SolidWorks, ANSYS, MATLAB, Python</span></summary>
+            <div class="drop-b">
+              <div class="term"><span class="term-h">Design</span><span>SolidWorks; linkage synthesis, tolerancing, DFM.</span></div>
+              <div class="term"><span class="term-h">Simulation</span><span>ANSYS Fluent, FEA and multi-body dynamics; Ansys Granta Selector; MATLAB.</span></div>
+              <div class="term"><span class="term-h">Control and vision</span><span>PID control, visual servoing, pose estimation, stereo calibration, depth estimation.</span></div>
+              <div class="term"><span class="term-h">Code</span><span>Python (OpenCV, NumPy, MediaPipe), C.</span></div>
+              <div class="term"><span class="term-h">Electronics</span><span>Raspberry Pi, ESP32, Arduino.</span></div>
+              <div class="term"><span class="term-h">Making</span><span>FDM and SLA printing.</span></div>
+            </div>
+          </details>
+          <details class="drop">
+            <summary><span class="drop-t">School</span><span class="drop-s">Army Public School, New Delhi</span></summary>
+            <div class="drop-b">
+              <p>Army Public School, Shankar Vihar, New Delhi: CBSE Class XII (PCM) 90%, Class X 90%.</p>
+            </div>
+          </details>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -264,7 +297,7 @@
             </button>
         </div></div>
       </div>
-      <p class="readout" aria-live="polite"><span class="ro-t">Fourteen photographs, 2026.</span><span class="ro-m">Point at one for its exposure; click to see it large.</span></p>
+      <p class="readout" aria-live="polite"><span class="ro-m">Point at one for its exposure; click to see it large.</span></p>
       <p class="more">More on <a href="https://www.instagram.com/hipranjal_/" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
   </section>
@@ -294,7 +327,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="js/roll.js?v=20261110a" defer></script>
-<script src="js/site.js?v=20261111h" defer></script>
+<script src="js/roll.js?v=20261220h" defer></script>
+<script src="js/site.js?v=20261220h" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 Live at **https://pranjalsinghsesodia.github.io**. A plain static site: HTML, CSS and a little JavaScript, no build step.
 
-**The idea.** The whole page is a player-piano roll. A player piano plays from punched paper: each hole is a note, its height picks the key, and its length is how long the key is held. The paper is the page's background, an 88-key keyboard runs down the left edge, and the holes drift toward it, so keys light as notes reach them. It carries a short, quiet waltz in D. The roll is sharp on the opening screen; once a visitor scrolls into the work it goes soft (out of focus) and quieter, so the content leads, and it comes back into focus, a little louder, while the cursor is near the keys. On a computer, visitors can punch notes (one click is one note), and each one plays once as it reaches the keys, then leaves the roll. On a phone the roll always stays soft and quiet, only the keys play, and a Sound switch sits in the top corner. Each section has its name on a vertical bar beside it, and on a matching tab by the keys; the tabs jump between sections. Sections change ground the way a keyboard does: paper for the opening and the work, ivory for About, sand for the photographs, and matte black for the closing section. The site looks the same whatever the device's dark-mode setting.
+**The idea.** The whole page is a player-piano roll. A player piano plays from punched paper: each hole is a note, its height picks the key, and its length is how long the key is held. The paper is the page's background, an 88-key keyboard runs down the left edge, and the holes drift toward it, so keys light as notes reach them. It carries a short, quiet waltz in D. The roll is sharp on the opening screen; once a visitor scrolls into the work it goes soft (out of focus) and quieter, so the content leads, and it comes back into focus, a little louder, while the cursor is near the keys. On a computer, visitors can punch notes (one click is one note), and each one plays once as it reaches the keys, then leaves the roll. On a phone the roll always stays soft and quiet, only the keys play, and the sound icon sits in the bottom corner. Each section has its name beside the keys; the names jump between sections. Sections change ground the way a keyboard does: paper for the opening and the work, ivory for About, sand for the photographs, and matte black for the closing section. The site looks the same whatever the device's dark-mode setting.
 
 ---
 
@@ -116,7 +116,7 @@ Each photo is a `<button class="ph" …>` inside a `<div class="row">`. Keep one
 
 - **Email:** search all files for `pranjalsinghsesodia@gmail.com`.
 - **LinkedIn and Instagram:** search for `linkedin.com` and `instagram.com`. Links to other sites open in a new tab because of `target="_blank" rel="noopener"`. Keep that on any new outside link.
-- **CV:** replace `cv.pdf`.
+- **CV:** replace `cv.pdf`, then change the `?v=` number after `cv.pdf` in `cv.html` so browsers fetch the new one. The rank and CGPA also appear twice in `index.html`.
 - **Link previews** (what LinkedIn or WhatsApp show): the `og:` lines in each page's `<head>`, and the image `media/og.jpg` (1200 × 630).
 - **"Last updated":** the last paragraph of the footer in `index.html`.
 
@@ -128,7 +128,8 @@ The top of `js/roll.js`:
 - `HUSH` is the volume while the roll is soft (when reading, and always on phones), as a share of `MASTER`. It's 0.35.
 - `QUIET` is how strongly the soft roll shows below the opening screen: 0 hides it there, 1 is full strength. It's 0.5.
 - `NEAR` is how close, in pixels from the keys, the cursor has to be for the roll to come fully into focus. It's 70.
-- `TEMPO` is beats per second while it plays.
+- `TEMPO` is beats per second, the same with sound on or off.
+- `fog` (in `palette`) is how much paper covers the roll behind the text: 1 hides the holes, 0 leaves them at full strength. It's 0.76.
 - `LEFT` and `RIGHT` are the waltz, as MIDI note numbers (60 is middle C, 62 is D).
 
 Sound stays off until a visitor turns it on or clicks a key. Browsers only start sound after a click, tap or key press, so a remembered "on" waits for that.
@@ -139,7 +140,7 @@ Sound stays off until a visitor turns it on or clicks a key. Browsers only start
 
 - `index.html`: the home page. `work/*.html`: one page per project.
 - `css/site.css`: everything visual.
-- `css/refresh.css`: the November 2026 styling pass, loaded after `site.css`. It sets the larger type, the section grounds (ivory for About, sand for the photographs, matte black for the closing section), the key-shaped work tabs, the status chips, and the Team and school entries (`<li class="case">` in `index.html`: objective, work done, result, key points, photos). Its colours are the variables at the top of the file. Removing the file's `<link>` line from a page gives back the older look.
+- `css/refresh.css`: the November 2026 styling pass, loaded after `site.css`. It sets the larger type, the section grounds (ivory for About, sand for the photographs, matte black for the closing section), the work tab bar, the buttons, the two-column About section and its drop-downs, the status chips, and the Team and school entries (`<li class="case">` in `index.html`: objective, work done, result, key points, photos). Its colours are the variables at the top of the file. Removing the file's `<link>` line from a page gives back the older look.
 - `js/roll.js`: the roll, keyboard, octave tabs and sound.
 - `js/site.js`: smooth scrolling (Lenis), entrances and reveals (GSAP), the photo readout, the lightbox.
 - `media/`: images, video clips, photographs, frame masks, the portrait and `og.jpg`.
