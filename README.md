@@ -117,7 +117,7 @@ Each photo is a `<button class="ph" …>` inside a `<div class="row">`. Keep one
 - **Email:** search all files for `pranjalsinghsesodia@gmail.com`.
 - **LinkedIn and Instagram:** search for `linkedin.com` and `instagram.com`. Links to other sites open in a new tab because of `target="_blank" rel="noopener"`. Keep that on any new outside link.
 - **CV:** replace `cv.pdf`, then change the `?v=` number after `cv.pdf` in `cv.html` so browsers fetch the new one. The rank and CGPA also appear twice in `index.html`.
-- **Link previews** (what LinkedIn or WhatsApp show): the `og:` lines in each page's `<head>`, and the image `media/og.jpg` (1200 × 630).
+- **Link previews** (what LinkedIn or WhatsApp show): the `og:` lines in each page's `<head>`, and the image `media/og.jpg` (1200 × 630). `robots.txt` blocks every bot except `LinkedInBot`, which needs access to draw the preview.
 - **"Last updated":** the last paragraph of the footer in `index.html`.
 
 ### The roll
