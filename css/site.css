@@ -169,14 +169,6 @@ img, video { max-width: 100%; }
 .roll-cap button:hover { border-color: var(--felt); color: var(--felt); }
 .roll-cap button[aria-pressed="true"] { color: var(--felt); border-color: var(--felt); }
 .roll-cap [hidden] { display: none; }
-/* once you're reading, the caption keeps only its sound switch, and that one quietly (js/roll.js sets .roll-quiet) */
-@media (min-width: 1200px) {
-  .roll-cap .roll-hint, .roll-cap .roll-clear { transition: opacity .25s, visibility .25s; }
-  .roll-cap .roll-sound { transition: opacity .25s, color .25s, border-color .25s; }
-  .roll-quiet .roll-cap .roll-hint, .roll-quiet .roll-cap .roll-clear { opacity: 0; visibility: hidden; }
-  .roll-quiet .roll-cap .roll-sound:not(:hover, :focus-visible) { opacity: .55; }
-}
-
 /* ---------- the reading column, and the stage beside it ---------- */
 
 .page {

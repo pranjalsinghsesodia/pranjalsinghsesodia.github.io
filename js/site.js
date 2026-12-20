@@ -102,23 +102,22 @@
   const meta = (el) => [el.dataset.date, el.dataset.camera, el.dataset.exp].filter(Boolean).join(' · ');
   const readout = document.querySelector('.readout');
   if (readout) {
-    const t = readout.querySelector('.ro-t'), m = readout.querySelector('.ro-m');
+    const m = readout.querySelector('.ro-m');
     if (matchMedia('(hover: none)').matches) m.textContent = 'Tap one to see it large.';
-    const rest = [t.textContent, m.textContent];
-    const show = (title, info) => {
-      if (t.textContent === title && m.textContent === info) return;
-      t.textContent = title;
+    const rest = m.textContent;
+    const show = (info) => {
+      if (m.textContent === info) return;
       m.textContent = info;
-      if (motion) gsap.fromTo([t, m], { opacity: .2 }, { opacity: 1, duration: .45, ease: 'power1.out', overwrite: true });
+      if (motion) gsap.fromTo(m, { opacity: .2 }, { opacity: 1, duration: .45, ease: 'power1.out', overwrite: true });
     };
     const rows = document.querySelector('.rows');
     rows.querySelectorAll('.ph').forEach((ph) => {
       // no caption on hover: only the exposure line
-      ph.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show('', meta(ph)); });
-      ph.addEventListener('focus', () => show('', meta(ph)));
+      ph.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(meta(ph)); });
+      ph.addEventListener('focus', () => show(meta(ph)));
     });
-    rows.addEventListener('pointerleave', () => show(...rest));
-    rows.addEventListener('focusout', (e) => { if (!rows.contains(e.relatedTarget)) show(...rest); });
+    rows.addEventListener('pointerleave', () => show(rest));
+    rows.addEventListener('focusout', (e) => { if (!rows.contains(e.relatedTarget)) show(rest); });
   }
 
   // ---------- lightbox ----------
@@ -181,23 +180,41 @@
     const tabs = [...bar.querySelectorAll('[role="tab"]')];
     const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
     const KEY = 'pss-work-tab';
-    const pick = (i, focus) => {
+    // the strip of felt sits under the chosen tab
+    const underline = () => {
+      const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true');
+      bar.style.setProperty('--ix', t.offsetLeft + 'px');
+      bar.style.setProperty('--iw', t.offsetWidth + 'px');
+    };
+    const pick = (i, focus, hovered) => {
       tabs.forEach((t, k) => {
         const on = k === i;
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
         panels[k].hidden = !on;
       });
+      underline();
       if (focus) tabs[i].focus();
       // a long row scrolls sideways: keep the chosen key in view
-      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tabs[i].getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft - 28, behavior: reduced ? 'auto' : 'smooth' });
+      if (!hovered && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tabs[i].getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft - 28, behavior: reduced ? 'auto' : 'smooth' });
       try { sessionStorage.setItem(KEY, tabs[i].id); } catch (e) { /* fine */ }
       if (ST) ST.refresh();
     };
     let start = 0;
     try { start = Math.max(0, tabs.findIndex((t) => t.id === sessionStorage.getItem(KEY))); } catch (e) { /* fine */ }
+    // Pointing at a tab opens it, after a beat, so a cursor only crossing the bar changes nothing on the way.
+    // It has to be the mouse that moved: the page scrolling under a still cursor doesn't count.
+    let wait = 0, over = -1;
+    const leave = () => { clearTimeout(wait); over = -1; };
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => pick(i));
+      t.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || over === i || !(e.movementX || e.movementY)) return;
+        leave();
+        over = i;
+        wait = setTimeout(() => { if (t.getAttribute('aria-selected') !== 'true') pick(i, false, true); }, 110);
+      });
+      t.addEventListener('pointerleave', leave);
+      t.addEventListener('click', () => { clearTimeout(wait); pick(i); });
       t.addEventListener('keydown', (e) => {
         const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
         if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
@@ -208,6 +225,7 @@
     bar.classList.add('on');
     box.classList.add('tabs-on');
     pick(start);
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(underline); tabs.forEach((t) => ro.observe(t)); }
   });
 
   // ---------- info blocks: their rows arrive one after another as the block comes into view ----------
@@ -217,7 +235,7 @@
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    const groups = [['.steps', ':scope > li'], ['.tiles', ':scope > div'], ['.case-photos', ':scope > figure'], ['.facts-row', ':scope > div'], ['.now', ':scope > dd'], ['.facts', ':scope > dd']];
+    const groups = [['.steps', ':scope > li'], ['.tiles', ':scope > div'], ['.case-photos', ':scope > figure'], ['.facts-row', ':scope > div'], ['.now', ':scope > dd'], ['.drops', ':scope > .drop']];
     groups.forEach(([box, rows]) => {
       document.querySelectorAll(box).forEach((el) => {
         el.querySelectorAll(rows).forEach((row, i) => {
@@ -231,6 +249,10 @@
       });
     });
   }
+
+  // ---------- opening a drop-down changes the page's height, so what comes after it is measured again ----------
+
+  if (ST) document.querySelectorAll('.drop').forEach((d) => d.addEventListener('toggle', () => ST.refresh()));
 
   // ---------- copy the citation ----------
 
