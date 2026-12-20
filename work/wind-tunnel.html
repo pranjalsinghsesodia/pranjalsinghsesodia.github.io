@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap">
-<link rel="stylesheet" href="../css/site.css?v=20261220h">
-<link rel="stylesheet" href="../css/refresh.css?v=20261220h">
+<link rel="stylesheet" href="../css/site.css?v=20261220i">
+<link rel="stylesheet" href="../css/refresh.css?v=20261220i">
 <script>(function (d) {
   // 'js' lets entrance animations take over; the loading screen shows once per visit
   d.classList.add('js');
@@ -50,7 +50,8 @@
         <dl class="now intro">
           <dt>With</dt><dd>Dr. Vivek Kumar (supervisor)</dd>
           <dt>Tools</dt><dd>ANSYS Fluent, ANSYS Static Structural, SolidWorks</dd>
-          <dt>Status</dt><dd>Page under development</dd>
+          <dt>My part</dt><dd>Project lead: sizing, contraction, CFD, FEA, drive and measurement electronics</dd>
+          <dt>Status</dt><dd>Designed. The printed sections are being made.</dd>
         </dl>
       </div>
       <div class="roll-cap">
@@ -61,14 +62,59 @@
   </header>
   <div id="text"></div>
   <section class="sec lead">
+    <div class="body">
+      <figure class="fig"><img class="zoom" data-zoom data-group="fig" data-title="Left to right: settling chamber, contraction, clear test section, diffuser. The walls are thin printed panels stiffened with ribs." src="../media/work/tunnel/tunnel-cad-assembly.webp" width="1600" height="618" alt="CAD of the tunnel: settling chamber, contraction, clear test section and diffuser, with ribbed printed walls" loading="eager" decoding="async"><figcaption>Left to right: settling chamber, contraction, clear test section, diffuser. The walls are thin printed panels stiffened with ribs.</figcaption></figure>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="mark" aria-hidden="true">Sizing</div>
     <div class="body prose">
-      <div class="wip-note">
-        <p class="small wip">Page under development</p>
-        <p>I’m writing up the build log for this project, with its figures and data. Until it’s ready, my <a href="../cv.html" target="_blank" rel="noopener">resume</a> has a summary, and I’m happy to talk it through by email.</p>
-      </div>
-      <figure class="fig">
-        <img class="zoom" src="../media/work/tunnel/tunnel-cad-assembly.webp" width="1600" height="618" alt="CAD of the tunnel: settling chamber, contraction, clear test section and diffuser" loading="eager" decoding="async">
-      </figure>
+      <h2>Sizing</h2>
+      <p>The tunnel has to fit on a desk and print in modular panels, with even, low-turbulence flow in the test section. I fixed the test section first and worked outward from it. It will be the department’s first wind tunnel, and I lead a team of four building it.</p>
+      <table class="data">
+        <tbody>
+          <tr><td>Test section</td><td>150 × 150 mm, 300 mm long</td></tr>
+          <tr><td>Contraction ratio</td><td>6:1, which makes the inlet about 367 mm square</td></tr>
+          <tr><td>Contraction length</td><td>400 mm, about 1.1 times the inlet width</td></tr>
+          <tr><td>Honeycomb</td><td>8 mm cells, 60 mm long</td></tr>
+          <tr><td>Screens</td><td>Two, 40 mm apart</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="mark" aria-hidden="true">Contraction</div>
+    <div class="body prose">
+      <h2>The contraction</h2>
+      <p>Air this slow barely compresses, so it leaves a 6:1 contraction six times faster than it enters. That speed-up shrinks whatever unevenness the flow carries in, relative to the speed in the test section.</p>
+      <p class="eq">A₁V₁ = A₂V₂</p>
+      <p>The wall follows a Bell-Mehta fifth-order polynomial, which has zero slope and zero curvature at both ends. Here x is the distance along a contraction of length L:</p>
+      <p class="eq">h(x) = H₁ − (H₁ − H₂) [6(x/L)⁵ − 15(x/L)⁴ + 10(x/L)³]</p>
+      <figure class="fig"><img class="plot" src="../media/work/tunnel/bell-mehta.svg" width="580" height="280" alt="A smooth S-shaped curve for the Bell-Mehta polynomial, with points measured from a nozzle file lying close along it" loading="lazy" decoding="async"><figcaption>The Bell-Mehta curve against the wall measured from one of the study nozzles, with heights scaled to match.</figcaption></figure>
+      <p>I compared a range of contraction ratios in ANSYS Fluent. <mark>6:1 won on budget and the material we could get.</mark></p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="mark" aria-hidden="true">Structure</div>
+    <div class="body prose">
+      <h2>Walls and instruments</h2>
+      <p>With the flow geometry set, I used static-structural FEA to cut wall thickness and printed mass without losing stiffness. The two pull against each other: the contraction only works if its shape holds.</p>
+      <p>Around the tunnel I’ve built the motor drive, the pressure data acquisition, a flow visualiser and a low-cost Hall-effect anemometer. I also repaired and recalibrated the college’s FDM printer for the job.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="mark" aria-hidden="true">Status</div>
+    <div class="body prose">
+      <h2>Where it stands</h2>
+      <table class="ledger">
+        <thead><tr><th>Work</th><th>State</th></tr></thead>
+        <tbody>
+          <tr><td>Sizing, contraction and CAD</td><td><span class="st hw">Done</span></td></tr>
+          <tr><td>Motor drive, pressure readings, flow visualiser, anemometer</td><td><span class="st hw">Built</span></td></tr>
+          <tr><td>Printed tunnel sections</td><td><span class="st todo">Being made</span></td></tr>
+          <tr><td>Four-bar lift and drag rig</td><td><span class="st todo">Being designed</span></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
   <nav class="sec" aria-label="More work">
@@ -103,7 +149,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="../js/roll.js?v=20261220h" defer></script>
-<script src="../js/site.js?v=20261220h" defer></script>
+<script src="../js/roll.js?v=20261220i" defer></script>
+<script src="../js/site.js?v=20261220i" defer></script>
 </body>
 </html>

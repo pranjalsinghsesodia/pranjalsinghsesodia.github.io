@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap">
-<link rel="stylesheet" href="../css/site.css?v=20261220h">
-<link rel="stylesheet" href="../css/refresh.css?v=20261220h">
+<link rel="stylesheet" href="../css/site.css?v=20261220i">
+<link rel="stylesheet" href="../css/refresh.css?v=20261220i">
 <script>(function (d) {
   // 'js' lets entrance animations take over; the loading screen shows once per visit
   d.classList.add('js');
@@ -90,6 +90,11 @@
           <tr><td>Mass</td><td>1.233 kg with base, servos and wiring</td></tr>
         </tbody>
       </table>
+      <p>The base and its gears are printed. The gear came off the printer on tree supports, which then had to be cut away.</p>
+      <div class="jrow">
+        <figure style="--ar:0.5620"><img class="zoom" data-zoom data-group="fig" data-title="The base housing and its gear on the print bed." src="../media/work/arm/base-printing.webp" width="716" height="1274" alt="Black printed base housing and a large spur gear on tree supports, on the bed of an FDM printer" loading="lazy" decoding="async"><figcaption>The base housing and its gear on the print bed.</figcaption></figure>
+        <figure style="--ar:1.7723"><img class="zoom" data-zoom data-group="fig" data-title="The gear, still on its supports." src="../media/work/arm/base-gear-supports.webp" width="716" height="404" alt="Close view of the printed gear standing on branching supports beside the base housing" loading="lazy" decoding="async"><figcaption>The gear, still on its supports.</figcaption></figure>
+      </div>
       <div class="jrow">
         <figure style="--ar:0.7500"><img class="zoom" data-zoom data-group="fig" data-title="From above: the pinion beside the turntable." src="../media/work/arm/base-gear-top.webp" width="960" height="1280" alt="The printed base from above, with a servo pinion beside the turntable" loading="lazy" decoding="async"><figcaption>From above: the pinion beside the turntable.</figcaption></figure>
         <figure style="--ar:0.7500"><img class="zoom" data-zoom data-group="fig" data-title="Turned over: the ring gear inside the base." src="../media/work/arm/base-bearing.webp" width="960" height="1280" alt="The printed base turned over, showing the ring gear inside" loading="lazy" decoding="async"><figcaption>Turned over: the ring gear inside the base.</figcaption></figure>
@@ -105,6 +110,7 @@
       <p>The camera rides on the arm, so moving a joint moves the view. MediaPipe finds the target, my fingertip in testing, and the software turns its offset from the image centre into joint speeds at <b class="key">30 Hz</b>. The Arduino then moves each servo through a speed- and acceleration-limited profile at 100 Hz. The first versions used PD control in pixels. On the very first run the arm moved away from my finger, so I flipped both direction signs in the calibration file.</p>
       <p><b>Objective:</b> keep a moving target at the centre of the wrist camera’s view.<br><span class="st hw">Achieved</span></p>
       <figure class="fig"><video src="../media/video/arm-tracking-test.mp4" poster="../media/work/arm/arm-tracking-test.webp" width="848" height="478" controls playsinline preload="none" aria-label="A test run of the arm tracking a hand with its wrist camera"></video><figcaption>A test run of the tracking at mPragati.</figcaption></figure>
+      <figure class="fig"><video src="../media/video/arm-reach.mp4" poster="../media/work/arm/arm-reach.webp" width="796" height="596" controls playsinline preload="none" aria-label="The wrist camera’s view as the arm follows a hand from the ceiling to the floor, with live joint angles at the top"></video><figcaption>A longer reach: the arm follows my hand from the ceiling down to the floor.</figcaption></figure>
       <h3>Splitting the tilt between three joints</h3>
       <p>Shoulder, elbow and wrist all tilt the camera about the same axis, and <mark>camera pitch is the sum of the three angles</mark>, so the tilt can be shared between them with no inverse kinematics solve per frame. For small errors the wrist corrects alone, which barely shakes the arm. For larger ones the shoulder and elbow take up to 60% of the correction. When the wrist drifts too far from home it eases back while the other two counter-rotate, which keeps the view still and gives the wrist its range back.</p>
       <figure class="fig">
@@ -126,7 +132,9 @@
       <p>A phone camera watches ArUco markers on each link, and OpenCV turns the relative rotation of two markers into a joint angle. It builds on my <a href="surgeon-motion.html">pose work at QuEST Lab</a>. The twin is being improved: its 3D view doesn’t match the arm’s real pose yet.</p>
       <p>Calibration nudges each joint by 15° and compares what the markers see. In one attempt the base read 21.4° and the shoulder 26.8°, and the elbow’s marker was lost while it moved. My guesses at the causes, still to test: no camera calibration yet, markers seen at a steep angle, and markers not stuck down flat.</p>
       <p><b>Objective:</b> read each joint’s real angle from its markers.<br><span class="st todo">Not yet</span> Calibration hasn’t worked so far.</p>
+      <figure class="fig"><video src="../media/video/arm-twin-nudge.mp4" poster="../media/work/arm/arm-twin-nudge.webp" width="1280" height="716" controls playsinline preload="none" aria-label="A phone camera’s view of the arm with ArUco markers outlined in green while calibration moves each joint in turn"></video><figcaption>That attempt: base, then shoulder, then elbow. Green boxes are markers the camera can read; they drop out as the elbow moves.</figcaption></figure>
       <figure class="fig"><video src="../media/video/arm-twin-tracking.mp4" poster="../media/work/arm/arm-twin-tracking.webp" width="1280" height="692" controls playsinline preload="none" aria-label="The digital twin window updating while the wrist camera tracks a hand"></video><figcaption>The twin running alongside tracking.</figcaption></figure>
+      <figure class="fig tall"><video src="../media/video/arm-twin-orbit.mp4" poster="../media/work/arm/arm-twin-orbit.webp" width="568" height="760" controls playsinline preload="none" aria-label="The digital twin’s 3D stick model of the arm being rotated, above a small external camera view"></video><figcaption>Turning the twin’s 3D view around, with the external camera below it. The pose it draws isn’t calibrated yet.</figcaption></figure>
       <figure class="fig"><video src="../media/video/arm-twin-calibration.mp4" poster="../media/work/arm/arm-twin-calibration.webp" width="1280" height="720" controls playsinline preload="none" aria-label="Setting up the twin calibration: pressing ArUco markers onto the arm links in view of a phone camera"></video><figcaption>Setting up the calibration, with markers on each link.</figcaption></figure>
     </div>
   </section>
@@ -185,7 +193,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="../js/roll.js?v=20261220h" defer></script>
-<script src="../js/site.js?v=20261220h" defer></script>
+<script src="../js/roll.js?v=20261220i" defer></script>
+<script src="../js/site.js?v=20261220i" defer></script>
 </body>
 </html>
