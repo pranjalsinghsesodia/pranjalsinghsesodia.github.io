@@ -173,6 +173,46 @@
     });
   }
 
+  // ---------- a project's gallery: every photo and clip as a thumbnail, the chosen one large beside them ----------
+  // Without this script each thumbnail is a plain link to its file.
+
+  document.querySelectorAll('[data-gallery]').forEach((gal) => {
+    const video = gal.querySelector('.gal-view video');
+    const img = gal.querySelector('.gal-view img');
+    const cap = gal.querySelector('.gal-c');
+    const more = gal.querySelector('.gal-more');
+    const links = [...gal.querySelectorAll('.gal-t a')];
+    const pick = (a) => {
+      const clip = !!a.dataset.poster;
+      const same = a.hasAttribute('aria-current');
+      links.forEach((l) => l.removeAttribute('aria-current'));
+      a.setAttribute('aria-current', 'true');
+      cap.textContent = a.dataset.cap;
+      more.hash = a.dataset.to;
+      video.pause();
+      video.hidden = !clip;
+      img.hidden = clip;
+      if (clip) {
+        if (!same) { video.poster = a.dataset.poster; video.src = a.href; video.setAttribute('aria-label', a.dataset.cap); }
+        video.play().catch(() => { /* the controls are there */ });
+      } else {
+        img.src = a.href;
+        img.alt = a.dataset.cap;
+        img.dataset.title = a.dataset.cap;
+      }
+      // where the thumbnails sit under the stage, bring the stage back into view
+      const top = gal.getBoundingClientRect().top;
+      if (top < 0) scrollTo({ top: scrollY + top - 16, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    links.forEach((a, i) => {
+      a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); pick(a); });
+      a.addEventListener('keydown', (e) => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); links[(i + d + links.length) % links.length].focus(); }
+      });
+    });
+  });
+
   // ---------- work categories: one tab per category, arrow keys move between them ----------
 
   document.querySelectorAll('[data-tabs]').forEach((box) => {
