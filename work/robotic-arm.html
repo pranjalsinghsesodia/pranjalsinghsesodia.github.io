@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap">
-<link rel="stylesheet" href="../css/site.css?v=20261220i">
-<link rel="stylesheet" href="../css/refresh.css?v=20261220i">
+<link rel="stylesheet" href="../css/site.css?v=20261224a">
+<link rel="stylesheet" href="../css/refresh.css?v=20261224a">
 <script>(function (d) {
   // 'js' lets entrance animations take over; the loading screen shows once per visit
   d.classList.add('js');
@@ -64,22 +64,41 @@
   <div id="text"></div>
   <section class="sec lead">
     <div class="body">
-      <div class="jrow">
-        <figure style="--ar:0.7500">
-          <img class="zoom" data-zoom data-group="fig" data-title="The arm on its printed base, with the wrist camera at the top." src="../media/work/arm/arm-camera.webp" width="1200" height="1600" alt="The arm on its black printed base with a webcam at the wrist, on a lab bench" loading="eager" fetchpriority="high" decoding="async">
-          <figcaption>The arm on its printed base, with the wrist camera at the top.</figcaption>
+      <div class="gal" data-gallery>
+        <figure class="gal-stage">
+          <div class="gal-view">
+            <video src="../media/video/arm-reach.mp4" poster="../media/work/arm/arm-reach.webp" controls playsinline preload="none" aria-label="What the wrist camera sees as the arm follows my hand from the ceiling down to the floor. The top line shows live joint angles; the second shows how the tilt is split between joints."></video>
+            <img class="zoom" data-zoom alt="" hidden>
+          </div>
+          <figcaption><span class="gal-c" aria-live="polite">What the wrist camera sees as the arm follows my hand from the ceiling down to the floor. The top line shows live joint angles; the second shows how the tilt is split between joints.</span> <a class="gal-more" href="#tracking">Read about it</a></figcaption>
         </figure>
-        <figure style="--ar:1.3333">
-          <video src="../media/video/arm-eye-in-hand.mp4" poster="../media/work/arm/arm-eye-in-hand.webp" width="800" height="600" controls playsinline preload="none" aria-label="The wrist camera's view while the arm tracks a fingertip, with live joint angles and the tilt split printed at the top"></video>
-          <figcaption>What the wrist camera sees while the arm tracks my fingertip. The top line shows live joint angles; the second shows how the tilt is split between joints.</figcaption>
-        </figure>
+        <div class="gal-side">
+          <h2>At a glance</h2>
+          <p class="gal-n">7 videos and 7 photos. Click one to open it here.</p>
+          <ul class="gal-t">
+            <li><a href="../media/video/arm-reach.mp4" data-poster="../media/work/arm/arm-reach.webp" data-cap="What the wrist camera sees as the arm follows my hand from the ceiling down to the floor. The top line shows live joint angles; the second shows how the tilt is split between joints." data-to="tracking" aria-current="true"><span class="gal-i"><img src="../media/work/arm/t/arm-reach.webp" width="320" height="240" alt="" decoding="async"><span class="gal-d">0:33</span></span><span class="gal-l">Following a hand</span></a></li>
+            <li><a href="../media/video/arm-tracking-test.mp4" data-poster="../media/work/arm/arm-tracking-test.webp" data-cap="A test run of the tracking at mPragati." data-to="tracking"><span class="gal-i"><img src="../media/work/arm/t/arm-tracking-test.webp" width="320" height="240" alt="" decoding="async"><span class="gal-d">0:33</span></span><span class="gal-l">Tracking test</span></a></li>
+            <li><a href="../media/video/arm-eye-in-hand.mp4?v=2" data-poster="../media/work/arm/arm-eye-in-hand.webp?v=2" data-cap="A shorter run, from the moment the arm picks up my hand." data-to="tracking"><span class="gal-i"><img src="../media/work/arm/t/arm-eye-in-hand.webp" width="320" height="240" alt="" decoding="async"><span class="gal-d">0:11</span></span><span class="gal-l">Picking up a hand</span></a></li>
+            <li><a href="../media/work/arm/arm-camera.webp" data-cap="The arm on its printed base, with the wrist camera at the top." data-to="hardware"><span class="gal-i"><img src="../media/work/arm/t/arm-camera.webp" width="320" height="240" alt="" decoding="async"></span><span class="gal-l">The arm</span></a></li>
+            <li><a href="../media/work/arm/arm-bench.webp" data-cap="Extended, on the bench." data-to="hardware"><span class="gal-i"><img src="../media/work/arm/t/arm-bench.webp" width="320" height="240" alt="" decoding="async"></span><span class="gal-l">Extended</span></a></li>
+            <li><a href="../media/work/arm/weighing.webp" data-cap="On the lab scale: 1.233 kg with base, servos and wiring." data-to="hardware"><span class="gal-i"><img src="../media/work/arm/t/weighing.webp" width="320" height="240" alt="" decoding="async"></span><span class="gal-l">1.233 kg</span></a></li>
+            <li><a href="../media/work/arm/base-gear-top.webp" data-cap="From above: the pinion beside the turntable." data-to="hardware"><span class="gal-i"><img src="../media/work/arm/t/base-gear-top.webp" width="320" height="240" alt="" decoding="async"></span><span class="gal-l">Pinion</span></a></li>
+            <li><a href="../media/work/arm/base-bearing.webp" data-cap="Turned over: the ring gear inside the base." data-to="hardware"><span class="gal-i"><img src="../media/work/arm/t/base-bearing.webp" width="320" height="240" alt="" decoding="async"></span><span class="gal-l">Ring gear</span></a></li>
+            <li><a href="../media/work/arm/base-printing.webp" data-cap="The base housing and its gear on the print bed." data-to="hardware"><span class="gal-i"><img src="../media/work/arm/t/base-printing.webp" width="320" height="240" alt="" decoding="async"></span><span class="gal-l">Printing</span></a></li>
+            <li><a href="../media/work/arm/base-gear-supports.webp" data-cap="The gear, still on its supports." data-to="hardware"><span class="gal-i"><img src="../media/work/arm/t/base-gear-supports.webp" width="320" height="240" alt="" decoding="async"></span><span class="gal-l">Gear on supports</span></a></li>
+            <li><a href="../media/video/arm-twin-tracking.mp4" data-poster="../media/work/arm/arm-twin-tracking.webp" data-cap="The digital twin running alongside tracking. It is still being improved: its 3D view doesn’t match the arm’s real pose yet." data-to="twin"><span class="gal-i"><img src="../media/work/arm/t/arm-twin-tracking.webp" width="320" height="240" alt="" decoding="async"><span class="gal-d">0:42</span></span><span class="gal-l">Digital twin</span></a></li>
+            <li><a href="../media/video/arm-twin-orbit.mp4" data-poster="../media/work/arm/arm-twin-orbit.webp" data-cap="Turning the twin’s 3D view around, with the external camera below it. The pose it draws isn’t calibrated yet." data-to="twin"><span class="gal-i"><img src="../media/work/arm/t/arm-twin-orbit.webp" width="320" height="240" alt="" decoding="async"><span class="gal-d">0:24</span></span><span class="gal-l">Twin in 3D</span></a></li>
+            <li><a href="../media/video/arm-twin-calibration.mp4" data-poster="../media/work/arm/arm-twin-calibration.webp" data-cap="Setting up the calibration, with markers on each link." data-to="twin"><span class="gal-i"><img src="../media/work/arm/t/arm-twin-calibration.webp" width="320" height="240" alt="" decoding="async"><span class="gal-d">0:40</span></span><span class="gal-l">Fitting markers</span></a></li>
+            <li><a href="../media/video/arm-twin-nudge.mp4" data-poster="../media/work/arm/arm-twin-nudge.webp" data-cap="A calibration attempt: base, then shoulder, then elbow. Green boxes are markers the camera can read; they drop out as the elbow moves." data-to="twin"><span class="gal-i"><img src="../media/work/arm/t/arm-twin-nudge.webp" width="320" height="240" alt="" decoding="async"><span class="gal-d">0:15</span></span><span class="gal-l">Calibration run</span></a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
   <section class="sec">
     <div class="mark" aria-hidden="true">Hardware</div>
     <div class="body prose">
-      <h2>The arm</h2>
+      <h2 id="hardware">The arm</h2>
       <p>A servo drives a pinion that meshes with a ring gear printed inside the base, a 2.6:1 stage. Everything above it is direct drive on aluminium brackets.</p>
       <table class="data">
         <tbody>
@@ -106,11 +125,11 @@
   <section class="sec">
     <div class="mark" aria-hidden="true">Tracking</div>
     <div class="body prose">
-      <h2>Keeping the target in view</h2>
+      <h2 id="tracking">Keeping the target in view</h2>
       <p>The camera rides on the arm, so moving a joint moves the view. MediaPipe finds the target, my fingertip in testing, and the software turns its offset from the image centre into joint speeds at <b class="key">30 Hz</b>. The Arduino then moves each servo through a speed- and acceleration-limited profile at 100 Hz. The first versions used PD control in pixels. On the very first run the arm moved away from my finger, so I flipped both direction signs in the calibration file.</p>
       <p><b>Objective:</b> keep a moving target at the centre of the wrist camera’s view.<br><span class="st hw">Achieved</span></p>
       <figure class="fig"><video src="../media/video/arm-tracking-test.mp4" poster="../media/work/arm/arm-tracking-test.webp" width="848" height="478" controls playsinline preload="none" aria-label="A test run of the arm tracking a hand with its wrist camera"></video><figcaption>A test run of the tracking at mPragati.</figcaption></figure>
-      <figure class="fig"><video src="../media/video/arm-reach.mp4" poster="../media/work/arm/arm-reach.webp" width="796" height="596" controls playsinline preload="none" aria-label="The wrist camera’s view as the arm follows a hand from the ceiling to the floor, with live joint angles at the top"></video><figcaption>A longer reach: the arm follows my hand from the ceiling down to the floor.</figcaption></figure>
+      <figure class="fig"><video src="../media/video/arm-eye-in-hand.mp4?v=2" poster="../media/work/arm/arm-eye-in-hand.webp?v=2" width="800" height="600" controls playsinline preload="none" aria-label="A short run: the arm picks up a raised hand and follows it"></video><figcaption>A shorter run, from the moment the arm picks up my hand.</figcaption></figure>
       <h3>Splitting the tilt between three joints</h3>
       <p>Shoulder, elbow and wrist all tilt the camera about the same axis, and <mark>camera pitch is the sum of the three angles</mark>, so the tilt can be shared between them with no inverse kinematics solve per frame. For small errors the wrist corrects alone, which barely shakes the arm. For larger ones the shoulder and elbow take up to 60% of the correction. When the wrist drifts too far from home it eases back while the other two counter-rotate, which keeps the view still and gives the wrist its range back.</p>
       <figure class="fig">
@@ -123,7 +142,7 @@
   <section class="sec">
     <div class="mark" aria-hidden="true">Twin</div>
     <div class="body prose">
-      <h2>Measuring the joints</h2>
+      <h2 id="twin">Measuring the joints</h2>
       <p>Tracking only says where the target is in the image. To find where the joints are, I’m trying two routes.</p>
       <h3>The servo’s own potentiometer</h3>
       <p>A hobby servo measures its shaft with a potentiometer and keeps the reading to itself. On one test servo I brought that signal out to the Arduino and wrote a push-to-move mode: pushed off its command, the servo gives way, follows the hand and holds where it’s left.</p>
@@ -193,7 +212,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="../js/roll.js?v=20261220i" defer></script>
-<script src="../js/site.js?v=20261220i" defer></script>
+<script src="../js/roll.js?v=20261224a" defer></script>
+<script src="../js/site.js?v=20261224a" defer></script>
 </body>
 </html>
